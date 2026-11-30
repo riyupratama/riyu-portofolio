@@ -8,7 +8,7 @@
                 <a href="mailto:riyurahmatpratama@gmail.com"
                     class="px-6 py-3 bg-primary text-white rounded-xl hover:bg-primaryHover">Email</a>
                 <a href="https://www.linkedin.com/in/riyu-r-pratama/" target="_blank"
-                    class="px-6 py-3 border border-blue-600 text-blue-600 rounded-xl hover:bg-blue-50">LinkedIn</a>
+                    class="px-6 py-3 border border-gray-600 text-gray-600 rounded-xl transition-colors hover:border-primaryHover hover:text-primaryHover">LinkedIn</a>
             </div>
         </div>
     </section>

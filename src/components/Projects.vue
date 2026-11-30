@@ -29,8 +29,7 @@
                         aria-label="Other project organizations">
                         <div v-for="project in handledProjects" :key="project.name"
                             class="flex min-w-[75%] snap-start flex-col items-center justify-center rounded-2xl bg-white p-5 shadow-sm sm:min-w-[40%] md:min-w-[28%]">
-                            <img :src="project.image" :alt="`${project.name} logo`"
-                                class="h-36 w-full object-contain">
+                            <img :src="project.image" :alt="`${project.name} logo`" class="h-36 w-full object-contain">
                             <p class="mt-4 text-center font-medium text-gray-700">{{ project.name }}</p>
                         </div>
                     </div>
@@ -58,9 +57,9 @@ import kemenagImg from '@/assets/img/project-handle 7.jpeg'
 const projectSlider = ref(null)
 
 const projects = [
-    { id: 1, title: 'PT Shell Indonesia', desc: 'Responsible for managing all site licensing documents, including both archived and newly created records, as well as handling incoming and outgoing letters.', link: '#' },
-    { id: 2, title: 'PT North Sumatera Hydro Energy', desc: 'Provide guidance to clients on how to use the company’s applications, perform application testing to ensure stable performance, and assist in identifying and resolving application bugs.Dashboard admin responsive.', link: '#' },
-    { id: 3, title: 'RSUD Ciawi', desc: 'Manage team workflows for media conversion projects, monitor field conditions, and track team performance to ensure all targets are met successfully.', link: '#' }
+    { id: 1, title: 'PT Shell Indonesia', desc: 'Responsible for managing all site licensing documents, including both archived and newly created records, as well as handling incoming and outgoing letters. PT Shell Indonesia was acquired by Sefas and is now known as PT ISLA ENERGY INDONESIA.' },
+    { id: 2, title: 'PT North Sumatera Hydro Energy', desc: 'Provide guidance to clients on how to use the company’s applications, perform application testing to ensure stable performance, and assist in identifying and resolving application bugs.Dashboard admin responsive.' },
+    { id: 3, title: 'RSUD Ciawi', desc: 'Manage team workflows for media conversion projects, monitor field conditions, and track team performance to ensure all targets are met successfully.' }
 ]
 
 const handledProjects = [

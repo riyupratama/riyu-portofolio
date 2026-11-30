@@ -1,16 +1,16 @@
 <template>
-    <section id="home" class="pt-28 min-h-screen flex items-center bg-white">
+    <section id="home"
+        class="pt-28 min-h-screen flex items-center bg-white md:pt-16 md:min-h-[55vh] xl:pt-28 xl:min-h-screen">
         <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
             <div class="order-2 md:order-1">
                 <h2 class="text-4xl md:text-5xl font-bold mb-4">
-                    Hi, I'm <span class="text-primary">Riyu</span>
+                    Hi, I'm <span class="text-primary font-bold">Riyu</span>
                 </h2>
                 <p class="text-xl leading-8 mb-6">
-                    I’m Riyu Rahmat Pratama, a Data Analyst who uses Excel, PowerShell, and Python to process and
+                    A Data Analyst who uses Excel, PowerShell, and Python to process and
                     analyze
-                    data more quickly and accurately. I also work on front-end and back-end development. Want to know
-                    more
-                    about me?
+                    data more quickly and accurately. I also work on front-end and back-end development.
+                    <br class="mt-3 pt-3">Want to know more about me?
                 </p>
                 <button @click="scrollToSection('about')"
                     class=" inline-block bg-primary text-white px-6 py-3 rounded-xl shadow hover:bg-primaryHover">

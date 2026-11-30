@@ -3,10 +3,11 @@
         <div class="max-w-4xl mx-auto px-6 text-center">
             <h3 class="text-3xl font-bold mb-6">About Me</h3>
             <p class="text-gray-600 leading-relaxed text-xl">
-                Currently, I work as a Project Leader.
-                I am accustomed to coordinating teams to ensure that tasks are completed according to targets. I also
-                monitor project progress closely, allowing me to understand how the project is running, from the team’s
-                condition to on-site situations. <br><br>
+                I currently work as a Project Leader in the Primadoc division at PT Karya Prima Putera Perkasa. I am
+                accustomed to coordinating
+                teams to ensure that tasks are completed according to targets. I also monitor project progress closely,
+                allowing me to understand how the project is running, from the team’s condition to on-site situations.
+                <br><br>
 
                 In addition to overseeing project workflows, I manage client company documents. This includes handling
                 data in Excel as well as organizing both softcopy and hardcopy files. As a result, when certain
