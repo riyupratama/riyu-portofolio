@@ -3,7 +3,9 @@
         <div class="max-w-4xl mx-auto px-6 text-center">
             <h3 class="text-3xl font-bold mb-6">About Me</h3>
             <p class="text-gray-600 leading-relaxed text-xl">
-                I currently work as a Project Leader in the Primadoc division at PT Karya Prima Putera Perkasa. I am
+                Hello, my full name is Riyu Rahmat Pratama. Currently, I work as a Project Leader in the <a
+                    href="https://primadoc.id/" target="_blank" rel="nofollow noopener noreferrer"><em>PrimaDoc</em></a>
+                division at PT <em>Karya Prima Putera Perkasa</em>. I am
                 accustomed to coordinating
                 teams to ensure that tasks are completed according to targets. I also monitor project progress closely,
                 allowing me to understand how the project is running, from the team’s condition to on-site situations.
