@@ -1,5 +1,5 @@
 <template>
-    <section id="contact" class="py-20 bg-gray-100">
+    <section id="contact" class="py-20 bg-whiteSmoke">
         <div class="max-w-4xl mx-auto px-6 text-center">
             <h3 class="text-3xl font-bold mb-6">Contact</h3>
             <p class="text-gray-600 mb-6">Looking for professional data entry or other services with the best results?

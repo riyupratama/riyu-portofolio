@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-gray-50 text-gray-800">
+  <div class="min-h-screen bg-whiteSmoke text-gray-800">
     <Navbar />
     <Hero />
     <About />

@@ -1,6 +1,6 @@
 <template>
     <section id="home"
-        class="pt-28 min-h-screen flex items-center bg-white md:pt-16 md:min-h-[55vh] xl:pt-28 xl:min-h-screen">
+        class="pt-28 min-h-screen flex items-center bg-whiteSmoke md:pt-16 md:min-h-[55vh] xl:pt-28 xl:min-h-screen">
         <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
             <div class="order-2 md:order-1">
                 <h2 class="text-4xl md:text-5xl font-bold mb-4">
@@ -18,14 +18,15 @@
                 </button>
             </div>
             <div class="order-1 md:order-2 flex justify-center">
-                <img :src="profileImg" class="d-none w-50 h-50">
+                <img :src="profileImg"
+                    class="d-none h-[20.25rem] w-[20.25rem] md:h-[25.25rem] md:w-[25.25rem] rounded-full object-cover md:rounded-lg">
             </div>
         </div>
     </section>
 </template>
 
 <script setup>
-import profileImg from '@/assets/img/profile.png'
+import profileImg from '@/assets/img/foto-profile.jpeg'
 
 const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({

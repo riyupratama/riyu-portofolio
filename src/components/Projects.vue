@@ -1,5 +1,5 @@
 <template>
-    <section id="projects" class="py-20 bg-gray-100">
+    <section id="projects" class="py-20 bg-whiteSmoke">
         <div class="max-w-6xl mx-auto px-6">
             <h3 class="text-3xl font-bold text-center mb-3">Projects</h3>
             <p class="text-gray-600 text-center mb-12 text-lg">Here are some of my best projects:</p>

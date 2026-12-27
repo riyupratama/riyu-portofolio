@@ -1,5 +1,5 @@
 <template>
-    <section id="dummy-projects" class="py-20 bg-gray-50">
+    <section id="dummy-projects" class="py-20 bg-whiteSmoke">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid gap-10 lg:grid-cols-[1.1fr_1.3fr] items-center">
                 <div class="space-y-6">

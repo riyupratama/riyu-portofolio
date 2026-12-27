@@ -9,6 +9,7 @@ export default {
       colors: {
         primary: "#16a085",
         primaryHover: "#1abc9c",
+        whiteSmoke: "#ecf0f1",
       }
     },
   },

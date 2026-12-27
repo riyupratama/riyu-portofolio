@@ -1,5 +1,5 @@
 <template>
-    <section id="skills" class="py-20 bg-gray-50">
+    <section id="skills" class="py-20 bg-whiteSmoke">
         <div class="max-w-6xl mx-auto px-6">
             <!-- Title -->
             <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
