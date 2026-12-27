@@ -1,6 +1,6 @@
 <template>
     <section id="home"
-        class="pt-28 min-h-screen flex items-center bg-whiteSmoke md:pt-16 md:min-h-[55vh] xl:pt-28 xl:min-h-screen">
+        class="pt-28 min-h-screen flex items-center bg-whiteSmoke md:pt-24 md:min-h-[55vh] xl:pt-28 xl:min-h-screen">
         <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
             <div class="order-2 md:order-1">
                 <h2 class="text-4xl md:text-5xl font-bold mb-4">
