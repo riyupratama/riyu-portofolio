@@ -6,9 +6,9 @@
 
             <!-- Logo / Name -->
             <a @click="scrollToSection('home')"
-                class="font-bold text-xl hover:text-primary cursor-pointer flex items-center space-x-2">
+                class="font-normal text-lg hover:text-primary cursor-pointer flex items-center gap-3">
                 <img src="/favicon/favicon-32x32.png">
-                Riyu R Pratama
+                <span>Riyu R Pratama</span>
             </a>
 
             <!-- Desktop Menu -->

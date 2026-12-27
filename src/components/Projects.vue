@@ -1,51 +1,44 @@
 <template>
-    <section id="projects" class="py-20 bg-whiteSmoke">
-        <div class="max-w-6xl mx-auto px-6">
-            <h3 class="text-3xl font-bold text-center mb-3">Projects</h3>
-            <p class="text-gray-600 text-center mb-12 text-lg">Here are some of my best projects:</p>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div v-for="project in projects" :key="project.id"
-                    class="bg-white rounded-2xl shadow p-6 hover:shadow-lg transition">
-                    <h4 class="font-semibold text-xl mb-2">{{ project.title }}</h4>
-                    <div class="relative my-6">
-                        <div class="h-px bg-gray-300"></div>
-                        <div
-                            class="absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 bg-gray-300 opacity-30 blur-md -z-10">
-                        </div>
+    <section id="projects" class="projects-section py-20 bg-whiteSmoke">
+        <div class="projects-container max-w-6xl mx-auto px-6">
+            <header class="projects-heading">
+                <p class="projects-eyebrow">Selected Work</p>
+                <h3 class="projects-title">Projects</h3>
+                <p class="projects-subtitle">Here are some of my best projects:</p>
+            </header>
+
+            <div class="projects-grid">
+                <article v-for="project in projects" :key="project.id" class="project-card">
+                    <div class="project-card-meta">
+                        <span class="project-index">PROJECT {{ String(project.id).padStart(2, '0') }}</span>
+                        <span class="project-category">{{ project.category }}</span>
                     </div>
-                    <p class="text-gray-600 text-lg mb-4">{{ project.desc }}</p>
-                </div>
+                    <h4 class="project-title">{{ project.title }}</h4>
+                    <p class="project-description">{{ project.desc }}</p>
+                </article>
             </div>
 
-            <div class="mt-16">
-                <h4 class="text-2xl font-bold text-center mb-8">Other Projects I’ve Worked On</h4>
-                <div class="flex items-center gap-3">
-                    <button @click="slideProjects(-1)" aria-label="Slide projects left"
-                        class="shrink-0 rounded-full bg-white px-4 py-2 shadow hover:bg-gray-50">
-                        &#8592;
-                    </button>
-                    <div ref="projectSlider"
-                        class="project-slider flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory py-3"
-                        aria-label="Other project organizations">
-                        <div v-for="project in handledProjects" :key="project.name"
-                            class="flex min-w-[75%] snap-start flex-col items-center justify-center rounded-2xl bg-white p-5 shadow-sm sm:min-w-[40%] md:min-w-[28%]">
-                            <img :src="project.image" :alt="`${project.name} logo`" class="h-36 w-full object-contain">
-                            <p class="mt-4 text-center font-medium text-gray-700">{{ project.name }}</p>
-                        </div>
+            <section class="handled-section" aria-labelledby="handled-projects-title">
+                <header class="handled-header">
+                    <div>
+                        <p class="projects-eyebrow">More Experience</p>
+                        <h4 id="handled-projects-title" class="handled-title">Other Projects I’ve Worked On</h4>
                     </div>
-                    <button @click="slideProjects(1)" aria-label="Slide projects right"
-                        class="shrink-0 rounded-full bg-white px-4 py-2 shadow hover:bg-gray-50">
-                        &#8594;
-                    </button>
+                </header>
+                <div class="project-slider" role="list" aria-label="Other project organizations" tabindex="0">
+                    <article v-for="project in handledProjects" :key="project.name" class="handled-project-card"
+                        role="listitem">
+                        <img :src="project.image" :alt="`${project.name} logo`">
+                        <p>{{ project.name }}</p>
+                    </article>
                 </div>
-            </div>
+            </section>
         </div>
     </section>
 </template>
 
 
 <script setup>
-import { ref } from 'vue'
 import supremeEnergyImg from '@/assets/img/project-handle 1.jpeg'
 import sefasImg from '@/assets/img/project-handle 2.jpeg'
 import nsheImg from '@/assets/img/project-handle 3.jpeg'
@@ -54,12 +47,10 @@ import guerlainImg from '@/assets/img/project-handle 5.jpeg'
 import exortDigitalImg from '@/assets/img/project-handle 6.jpeg'
 import kemenagImg from '@/assets/img/project-handle 7.jpeg'
 
-const projectSlider = ref(null)
-
 const projects = [
-    { id: 1, title: 'PT Shell Indonesia', desc: 'Responsible for managing all site licensing documents, including both archived and newly created records, as well as handling incoming and outgoing letters. PT Shell Indonesia was acquired by Sefas and is now known as PT ISLA ENERGY INDONESIA.' },
-    { id: 2, title: 'PT North Sumatera Hydro Energy', desc: 'Provide guidance to clients on how to use the company’s applications, perform application testing to ensure stable performance, and assist in identifying and resolving application bugs.Dashboard admin responsive.' },
-    { id: 3, title: 'RSUD Ciawi', desc: 'Manage team workflows for media conversion projects, monitor field conditions, and track team performance to ensure all targets are met successfully.' }
+    { id: 1, category: 'Document Control', title: 'PT Shell Indonesia', desc: 'Responsible for managing all site licensing documents, including both archived and newly created records, as well as handling incoming and outgoing letters. PT Shell Indonesia was acquired by Sefas and is now known as PT ISLA ENERGY INDONESIA.' },
+    { id: 2, category: 'Application Support', title: 'PT North Sumatera Hydro Energy', desc: 'Provide guidance to clients on how to use the company’s applications, perform application testing to ensure stable performance, and assist in identifying and resolving application bugs.Dashboard admin responsive.' },
+    { id: 3, category: 'Project Coordination', title: 'RSUD Ciawi', desc: 'Manage team workflows for media conversion projects, monitor field conditions, and track team performance to ensure all targets are met successfully.' }
 ]
 
 const handledProjects = [
@@ -72,20 +63,255 @@ const handledProjects = [
     { name: 'Kementerian Agama', image: kemenagImg },
 ]
 
-const slideProjects = (direction) => {
-    projectSlider.value?.scrollBy({
-        left: direction * projectSlider.value.clientWidth * 0.8,
-        behavior: 'smooth',
-    })
-}
 </script>
 
 <style scoped>
-.project-slider {
-    scrollbar-width: none;
+.projects-section {
+    padding-block: 3rem;
 }
 
-.project-slider::-webkit-scrollbar {
-    display: none;
+.projects-container {
+    padding-inline: 1rem;
+}
+
+.projects-heading {
+    margin-bottom: 2rem;
+}
+
+.projects-eyebrow {
+    margin-bottom: 0.5rem;
+    color: #16a085;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.projects-title {
+    color: #111827;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.projects-subtitle {
+    margin-top: 0.65rem;
+    color: #4b5563;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.project-card {
+    min-height: 100%;
+    padding: 1.25rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: #a7ded3;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
+}
+
+.project-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.project-index {
+    color: #16a085;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.project-category {
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: #e8f5f2;
+    color: #117a65;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.project-title {
+    color: #111827;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.project-description {
+    margin-top: 0.75rem;
+    color: #4b5563;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.handled-section {
+    margin-top: 3.5rem;
+}
+
+.handled-header {
+    margin-bottom: 1rem;
+}
+
+.handled-title {
+    color: #111827;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.project-slider {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 0.25rem 0.15rem 1rem;
+    scrollbar-color: #cbd5e1 transparent;
+    scrollbar-width: thin;
+}
+
+.handled-project-card {
+    display: flex;
+    flex: 0 0 82%;
+    min-width: 0;
+    min-height: 13rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    scroll-snap-align: start;
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.handled-project-card:hover {
+    transform: translateY(-3px);
+    border-color: #a7ded3;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.handled-project-card img {
+    width: 100%;
+    height: 7rem;
+    object-fit: contain;
+}
+
+.handled-project-card p {
+    color: #374151;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+@media (min-width: 640px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .project-card {
+        padding: 1.5rem;
+    }
+
+    .handled-project-card {
+        flex-basis: 46%;
+    }
+}
+
+@media (min-width: 768px) {
+    .projects-section {
+        padding-block: 5rem;
+    }
+
+    .projects-container {
+        padding-inline: 1.5rem;
+    }
+
+    .projects-heading {
+        margin-bottom: 2.5rem;
+    }
+
+    .projects-eyebrow {
+        font-size: 0.75rem;
+    }
+
+    .projects-title {
+        font-size: 2.25rem;
+    }
+
+    .projects-subtitle {
+        font-size: 1.05rem;
+    }
+
+    .project-card {
+        min-height: 16rem;
+        padding: 1.75rem;
+    }
+
+    .project-title {
+        font-size: 1.25rem;
+    }
+
+    .project-description {
+        font-size: 0.95rem;
+    }
+
+    .handled-section {
+        margin-top: 4rem;
+    }
+
+    .handled-title {
+        font-size: 1.5rem;
+    }
+
+    .handled-project-card {
+        flex-basis: 31%;
+    }
+}
+
+@media (min-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .handled-project-card {
+        flex-basis: 23%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .handled-project-card {
+        transition: none;
+    }
 }
 </style>

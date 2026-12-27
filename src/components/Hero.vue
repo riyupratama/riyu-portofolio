@@ -19,7 +19,7 @@
             </div>
             <div class="order-1 md:order-2 flex justify-center">
                 <img :src="profileImg"
-                    class="d-none h-[20.25rem] w-[20.25rem] md:h-[25.25rem] md:w-[25.25rem] rounded-full object-cover md:rounded-lg">
+                    class="d-none h-[18rem] w-[18rem] md:h-[25.25rem] md:w-[25.25rem] rounded-full object-cover md:rounded-lg">
             </div>
         </div>
     </section>
