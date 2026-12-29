@@ -5,7 +5,8 @@
             :aria-label="`View project: ${screenshot.title}`"
             class="button-motion button-motion-subtle group cursor-pointer rounded-2xl border border-gray-200/80 bg-white p-3 text-left shadow-sm sm:p-4">
             <div class="relative flex h-44 items-center justify-center overflow-hidden rounded-xl bg-[#f4f7f6] sm:h-48">
-                <img :src="screenshot.src" :alt="screenshot.title"
+                <img :src="screenshot.src" :alt="screenshot.title" width="360" height="640"
+                    loading="lazy" decoding="async"
                     class="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]" />
                 <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-gray-500">
                     {{ String(index + 1).padStart(2, '0') }}
@@ -30,7 +31,7 @@
 </template>
 
 <script setup>
-const props = defineProps({
+defineProps({
     screenshots: {
         type: Array,
         required: true,

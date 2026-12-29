@@ -18,15 +18,23 @@
                 </button>
             </div>
             <div class="order-1 md:order-2 flex justify-center">
-                <img :src="profileImg"
-                    class="d-none h-[18rem] w-[18rem] md:h-[25.25rem] md:w-[25.25rem] rounded-full object-cover md:rounded-lg">
+                <picture>
+                    <source type="image/webp"
+                        :srcset="`${profileImg400} 400w, ${profileImg800} 800w`"
+                        sizes="(min-width: 768px) 404px, 288px">
+                    <img :src="profileFallback" alt="Portrait of Riyu Rahmat Pratama" width="853" height="853"
+                        fetchpriority="high" decoding="async"
+                        class="h-[18rem] w-[18rem] rounded-full object-cover md:h-[25.25rem] md:w-[25.25rem] md:rounded-lg">
+                </picture>
             </div>
         </div>
     </section>
 </template>
 
 <script setup>
-import profileImg from '@/assets/img/foto-profile.jpeg'
+import profileFallback from '@/assets/img/foto-profile.jpeg'
+import profileImg400 from '@/assets/img/foto-profile-400.webp'
+import profileImg800 from '@/assets/img/foto-profile-800.webp'
 
 const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({

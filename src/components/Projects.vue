@@ -25,13 +25,14 @@
                         <h4 id="handled-projects-title" class="handled-title">Other Projects I’ve Worked On</h4>
                     </div>
                 </header>
-                <div class="project-slider" role="list" aria-label="Other project organizations" tabindex="0">
-                    <article v-for="project in handledProjects" :key="project.name" class="handled-project-card"
-                        role="listitem">
-                        <img :src="project.image" :alt="`${project.name} logo`">
-                        <p>{{ project.name }}</p>
-                    </article>
-                </div>
+                <ul class="project-slider" aria-label="Other project organizations" tabindex="0">
+                    <li v-for="project in handledProjects" :key="project.name" class="handled-project-item">
+                        <article class="handled-project-card">
+                            <img :src="project.image" :alt="`${project.name} logo`">
+                            <p>{{ project.name }}</p>
+                        </article>
+                    </li>
+                </ul>
             </section>
         </div>
     </section>
@@ -80,7 +81,7 @@ const handledProjects = [
 
 .projects-eyebrow {
     margin-bottom: 0.5rem;
-    color: #16a085;
+    color: #117a65;
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -136,7 +137,7 @@ const handledProjects = [
 }
 
 .project-index {
-    color: #16a085;
+    color: #117a65;
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -184,17 +185,23 @@ const handledProjects = [
     display: flex;
     gap: 1rem;
     overflow-x: auto;
+    margin: 0;
+    padding: 0.25rem 0.15rem 1rem;
+    list-style: none;
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
-    padding: 0.25rem 0.15rem 1rem;
     scrollbar-color: #cbd5e1 transparent;
     scrollbar-width: thin;
 }
 
-.handled-project-card {
-    display: flex;
+.handled-project-item {
     flex: 0 0 82%;
     min-width: 0;
+    scroll-snap-align: start;
+}
+
+.handled-project-card {
+    display: flex;
     min-height: 13rem;
     flex-direction: column;
     align-items: center;
@@ -205,7 +212,6 @@ const handledProjects = [
     border-radius: 1rem;
     background: #fff;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    scroll-snap-align: start;
     transition:
         border-color 180ms ease,
         box-shadow 180ms ease,
@@ -241,7 +247,7 @@ const handledProjects = [
         padding: 1.5rem;
     }
 
-    .handled-project-card {
+    .handled-project-item {
         flex-basis: 46%;
     }
 }
@@ -292,7 +298,7 @@ const handledProjects = [
         font-size: 1.5rem;
     }
 
-    .handled-project-card {
+    .handled-project-item {
         flex-basis: 31%;
     }
 }
@@ -303,7 +309,7 @@ const handledProjects = [
         gap: 1.5rem;
     }
 
-    .handled-project-card {
+    .handled-project-item {
         flex-basis: 23%;
     }
 }

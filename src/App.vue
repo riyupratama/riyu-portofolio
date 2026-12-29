@@ -2,13 +2,15 @@
   <div class="min-h-screen bg-whiteSmoke text-gray-800">
     <CursorFollower />
     <Navbar />
-    <Hero />
-    <About />
-    <Skills />
-    <Projects />
-    <Product />
-    <DummyProjects />
-    <Contact />
+    <main>
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <Product />
+      <DummyProjects />
+      <Contact />
+    </main>
     <Footer />
   </div>
 </template>

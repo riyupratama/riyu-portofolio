@@ -30,7 +30,8 @@
                         </svg>
                     </button>
                     <div class="min-h-0 flex-1 overflow-y-auto bg-gray-50 p-3 sm:p-6">
-                        <img :src="selectedScreenshot.src" :alt="selectedScreenshot.title"
+                        <img :src="selectedScreenshot.fullSrc" :alt="selectedScreenshot.title" width="720"
+                            height="1280" loading="eager" decoding="async"
                             class="mx-auto h-auto max-w-full rounded-lg" />
                     </div>
                     <div class="border-t border-gray-100 px-5 py-4 text-left sm:px-6">
@@ -46,9 +47,12 @@
 <script setup>
 import { ref } from 'vue'
 import ProductScreenshots from '@/components/ProductScreenshots.vue'
-import screenshot1 from '@/assets/img/project-1.png'
-import screenshot2 from '@/assets/img/project-2.png'
-import screenshot3 from '@/assets/img/project-3.png'
+import screenshot1Card from '@/assets/img/project-1-card.webp'
+import screenshot1Full from '@/assets/img/project-1-full.webp'
+import screenshot2Card from '@/assets/img/project-2-card.webp'
+import screenshot2Full from '@/assets/img/project-2-full.webp'
+import screenshot3Card from '@/assets/img/project-3-card.webp'
+import screenshot3Full from '@/assets/img/project-3-full.webp'
 
 const selectedScreenshot = ref(null)
 
@@ -57,19 +61,22 @@ const screenshots = [
         category: 'DATA CLEANUP',
         title: 'Data Migration & Validation',
         desc: 'Migrated unstructured data from MS Word into Excel, cleaned formatting errors, and eliminated duplicate entries to ensure 100% data integrity.',
-        src: screenshot1,
+        src: screenshot1Card,
+        fullSrc: screenshot1Full,
     },
     {
         category: 'DATA STRUCTURING',
         title: 'Data Parsing & Advanced Structuring',
         desc: 'Successfully separated complex, comma-delimited raw data from a single column into multiple dedicated columns, significantly improving data readability.',
-        src: screenshot2,
+        src: screenshot2Card,
+        fullSrc: screenshot2Full,
     },
     {
         category: 'DATA ANALYSIS',
         title: 'Data Summarization via Pivot Tables',
         desc: 'Transformed extensive, unorganized raw datasets into concise, interactive Pivot Tables to enable efficient analysis and data-driven insights.',
-        src: screenshot3,
+        src: screenshot3Card,
+        fullSrc: screenshot3Full,
     },
 ]
 

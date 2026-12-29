@@ -151,11 +151,11 @@ const visibleSkills = computed(() =>
 
 .skill-tab:hover,
 .skill-tab.is-active {
-    color: #16a085;
+    color: #0f6655;
 }
 
 .skill-tab.is-active {
-    border-bottom-color: #16a085;
+    border-bottom-color: #0f6655;
 }
 
 .skills-list {
@@ -179,8 +179,8 @@ const visibleSkills = computed(() =>
 }
 
 .skill-item:hover {
-    color: #16a085;
-    border-color: #16a085;
+    color: #0f6655;
+    border-color: #0f6655;
     box-shadow: 0 0.5rem 1rem rgba(22, 160, 133, 0.16);
     transform: translateY(-2px);
 }
@@ -247,7 +247,7 @@ const visibleSkills = computed(() =>
     }
 
     .skill-tab.is-active {
-        border-left-color: #16a085;
+        border-left-color: #0f6655;
     }
 
     .skills-list {

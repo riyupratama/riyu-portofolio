@@ -4,9 +4,9 @@
             class="flex items-center justify-between gap-2 overflow-hidden rounded-full border border-gray-100 bg-white px-3 py-2 shadow-lg shadow-gray-900/10 transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-xl hover:shadow-gray-900/20 md:gap-2 md:px-2 lg:gap-4 lg:px-4">
 
             <!-- Logo / Name -->
-            <a @click="scrollToSection('home')"
+            <a href="#home" @click.prevent="scrollToSection('home')"
                 class="flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap font-normal text-base transition-colors duration-200 hover:text-primary lg:text-lg">
-                <img src="/favicon/favicon-32x32.png" class="h-7 w-7">
+                <img src="/favicon/navbar-logo-48.png" alt="" width="48" height="48" class="h-7 w-7">
                 <span>Riyu R Pratama</span>
             </a>
 

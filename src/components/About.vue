@@ -9,7 +9,7 @@
                         class="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10 blur-3xl"></div>
                     <div class="relative z-10">
                         <p
-                            class="mb-4 inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/90">
+                            class="mb-4 inline-flex rounded-full border border-white/30 bg-[#0f6655] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white">
                             Who I am
                         </p>
                         <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">About Me</h2>
@@ -20,7 +20,7 @@
                             See My CV
                         </button>
                         <button @click="scrollToSection('contact')"
-                            class="button-motion button-motion-prominent inline-flex items-center justify-center rounded-xl border border-white/40 bg-white/10 px-5 py-3 font-semibold text-white hover:bg-white/20">
+                            class="button-motion button-motion-prominent inline-flex items-center justify-center rounded-xl border border-white/40 bg-[#0f6655] px-5 py-3 font-semibold text-white hover:bg-[#0b5547]">
                             Contact Me
                         </button>
                     </div>

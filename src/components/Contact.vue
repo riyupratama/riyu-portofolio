@@ -9,13 +9,13 @@
 
             <div class="relative z-10 mx-auto max-w-2xl">
                 <p
-                    class="mb-4 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/90">
+                    class="mb-4 inline-flex items-center rounded-full border border-white/20 bg-[#0b5547] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white">
                     Let’s connect
                 </p>
                 <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
                     Have a project in mind?
                 </h2>
-                <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-white/85 sm:text-lg">
+                <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-white sm:text-lg">
                     Looking for reliable data entry, data analysis, or web development? Let’s discuss how I can help.
                 </p>
 
@@ -30,7 +30,7 @@
                         Email me
                     </a>
                     <a href="https://www.linkedin.com/in/riyu-r-pratama/" target="_blank" rel="noopener noreferrer"
-                        class="button-motion button-motion-prominent inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/10 px-6 py-3 font-semibold text-white hover:bg-white/20">
+                        class="button-motion button-motion-prominent inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 bg-transparent px-6 py-3 font-semibold text-white hover:bg-[#0b5547]">
                         <svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
                             viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round"
