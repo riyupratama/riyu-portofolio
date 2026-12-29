@@ -1,10 +1,11 @@
 <template>
-    <nav class="fixed top-4 left-1/2 z-50 w-max max-w-[calc(100%-2rem)] -translate-x-1/2">
+    <nav ref="navbar" class="fixed top-4 left-1/2 z-50 w-max max-w-[calc(100%-2rem)] -translate-x-1/2">
         <div
             class="flex items-center justify-between gap-2 overflow-hidden rounded-full border border-gray-100 bg-white px-3 py-2 shadow-lg shadow-gray-900/10 transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-xl hover:shadow-gray-900/20 md:gap-2 md:px-2 lg:gap-4 lg:px-4">
 
             <!-- Logo / Name -->
-            <a href="#home" @click.prevent="scrollToSection('home')"
+            <a href="#home" @click.prevent="handleLogoClick" :aria-expanded="isOpen"
+                aria-controls="mobile-menu"
                 class="flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap font-normal text-base transition-colors duration-200 hover:text-primary lg:text-lg">
                 <img src="/favicon/navbar-logo-48.png" alt="" width="48" height="48" class="h-7 w-7">
                 <span>Riyu R Pratama</span>
@@ -32,8 +33,9 @@
 
     <!-- Mobile Menu -->
     <Transition name="slide-down">
-        <div v-if="isOpen"
-            class="md:hidden fixed bottom-24 right-6 z-[60] flex w-56 flex-col items-center rounded-3xl border border-white/40 bg-white/40 px-4 py-3 shadow-lg shadow-gray-900/10 backdrop-blur-xl">
+        <div v-if="isOpen" id="mobile-menu"
+            ref="mobileMenu"
+            class="md:hidden fixed left-4 right-4 top-[4.75rem] z-[60] mx-auto flex w-56 flex-col items-center rounded-3xl border border-white/40 bg-white/40 px-4 py-3 shadow-lg shadow-gray-900/10 backdrop-blur-xl">
             <button @click="handleClick('about')"
                 class="button-motion button-motion-subtle w-full rounded-full py-3 text-center hover:bg-white/40 hover:text-primary">
                 About
@@ -57,16 +59,6 @@
         </div>
     </Transition>
 
-    <!-- Floating Mobile Menu Button -->
-    <button
-        class="button-motion button-motion-prominent md:hidden fixed bottom-6 right-6 z-[60] rounded-full border border-white/40 bg-white/50 p-4 shadow-lg shadow-gray-900/10 backdrop-blur-xl focus:outline-none"
-        :aria-label="isOpen ? 'Close menu' : 'Open menu'" :aria-expanded="isOpen" @click="isOpen = !isOpen">
-        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" :d="isOpen
-                ? 'M6 18L18 6M6 6l12 12'
-                : 'M4 6h16M4 12h16M4 18h16'" />
-        </svg>
-    </button>
 </template>
 
 <script setup>
@@ -74,10 +66,19 @@ import { onMounted, onUnmounted, ref } from 'vue'
 
 const isOpen = ref(false)
 const isCompact = ref(false)
+const navbar = ref(null)
+const mobileMenu = ref(null)
 let lastScrollY = 0
 
 const handleScroll = () => {
     const currentScrollY = window.scrollY
+
+    if (
+        Math.abs(currentScrollY - lastScrollY) > 4
+        && window.matchMedia('(max-width: 767px)').matches
+    ) {
+        isOpen.value = false
+    }
 
     if (currentScrollY <= 80) {
         isCompact.value = false
@@ -95,16 +96,42 @@ onMounted(() => {
     lastScrollY = window.scrollY
     isCompact.value = lastScrollY > 80
     window.addEventListener('scroll', handleScroll, { passive: true })
+    document.addEventListener('pointerdown', handleOutsidePointerDown)
 })
 
 onUnmounted(() => {
     window.removeEventListener('scroll', handleScroll)
+    document.removeEventListener('pointerdown', handleOutsidePointerDown)
 })
+
+const handleOutsidePointerDown = (event) => {
+    if (
+        isOpen.value
+        && !navbar.value?.contains(event.target)
+        && !mobileMenu.value?.contains(event.target)
+    ) {
+        isOpen.value = false
+    }
+}
 
 const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({
         behavior: 'smooth'
     })
+}
+
+const handleLogoClick = () => {
+    if (window.matchMedia('(max-width: 767px)').matches) {
+        isOpen.value = !isOpen.value
+        return
+    }
+
+    if (isCompact.value && window.matchMedia('(min-width: 768px)').matches) {
+        isCompact.value = false
+        return
+    }
+
+    scrollToSection('home')
 }
 
 const handleClick = (id) => {

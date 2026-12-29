@@ -24,7 +24,7 @@
                         sizes="(min-width: 768px) 404px, 288px">
                     <img :src="profileFallback" alt="Portrait of Riyu Rahmat Pratama" width="853" height="853"
                         fetchpriority="high" loading="eager"
-                        class="h-[18rem] w-[18rem] rounded-full object-cover md:h-[25.25rem] md:w-[25.25rem] md:rounded-lg">
+                        class="h-[18rem] w-[18rem] rounded-full object-cover md:h-[25.25rem] md:w-[25.25rem] md:rounded-3xl">
                 </picture>
             </div>
         </div>
