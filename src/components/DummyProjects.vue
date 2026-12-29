@@ -1,46 +1,41 @@
 <template>
-    <section id="dummy-projects" class="py-20 bg-whiteSmoke">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid gap-10 lg:grid-cols-[1.1fr_1.3fr] items-center">
-                <div class="space-y-6">
-                    <span
-                        class="inline-flex items-center rounded-full bg-primary/10 px-4 py-1 text-sm font-semibold text-primary">
-                        My Dummy Projects
-                    </span>
+    <section id="dummy-projects" class="bg-white px-4 py-16 sm:px-6 md:py-20">
+        <div class="mx-auto max-w-6xl">
+            <header class="mx-auto mb-10 max-w-2xl text-center md:mb-12">
+                <p
+                    class="mb-3 inline-flex rounded-full bg-primary/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                    Selected work
+                </p>
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                    Excel Project Samples
+                </h2>
+                <p class="mt-4 text-base leading-7 text-gray-600 sm:text-lg">
+                    A few examples of data cleanup, structuring, and analysis—open any sample for a closer look.
+                </p>
+            </header>
 
-                    <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-                        Screenshot Project
-                    </h2>
-
-                    <p class="max-w-2xl text-lg leading-8 text-gray-600">
-                        Below are three examples of my Excel projects, delivered with precision, clarity, and
-                        professionalism.
-                    </p>
-
-                </div>
-                <ProductScreenshots :screenshots="screenshots" @open-screenshot="openScreenshot" />
-
-            </div>
+            <ProductScreenshots :screenshots="screenshots" @open-screenshot="openScreenshot" />
         </div>
 
         <!-- Modal -->
         <Teleport to="body">
             <div v-if="selectedScreenshot" @click.self="closeScreenshot"
                 class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-                <div class="relative w-full max-w-3xl bg-white rounded-lg shadow-xl max-h-[90vh] flex flex-col">
+                <div class="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
                     <button @click="closeScreenshot"
-                        class="absolute top-4 right-4 bg-white rounded-full p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 z-10 transition">
+                        class="button-motion button-motion-subtle absolute top-4 right-4 z-10 rounded-full bg-white p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-700">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </button>
-                    <div class="overflow-y-auto flex-1">
-                        <img :src="selectedScreenshot.src" :alt="selectedScreenshot.title" class="w-full h-auto" />
+                    <div class="min-h-0 flex-1 overflow-y-auto bg-gray-50 p-3 sm:p-6">
+                        <img :src="selectedScreenshot.src" :alt="selectedScreenshot.title"
+                            class="mx-auto h-auto max-w-full rounded-lg" />
                     </div>
-                    <div class="p-6 text-center border-t border-gray-200">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ selectedScreenshot.title }}</h3>
-                        <p class="text-gray-600">{{ selectedScreenshot.desc }}</p>
+                    <div class="border-t border-gray-100 px-5 py-4 text-left sm:px-6">
+                        <h3 class="mb-1 text-lg font-bold text-gray-900 sm:text-xl">{{ selectedScreenshot.title }}</h3>
+                        <p class="text-sm leading-6 text-gray-600 sm:text-base">{{ selectedScreenshot.desc }}</p>
                     </div>
                 </div>
             </div>
@@ -59,16 +54,19 @@ const selectedScreenshot = ref(null)
 
 const screenshots = [
     {
+        category: 'DATA CLEANUP',
         title: 'Data Migration & Validation',
         desc: 'Migrated unstructured data from MS Word into Excel, cleaned formatting errors, and eliminated duplicate entries to ensure 100% data integrity.',
         src: screenshot1,
     },
     {
+        category: 'DATA STRUCTURING',
         title: 'Data Parsing & Advanced Structuring',
         desc: 'Successfully separated complex, comma-delimited raw data from a single column into multiple dedicated columns, significantly improving data readability.',
         src: screenshot2,
     },
     {
+        category: 'DATA ANALYSIS',
         title: 'Data Summarization via Pivot Tables',
         desc: 'Transformed extensive, unorganized raw datasets into concise, interactive Pivot Tables to enable efficient analysis and data-driven insights.',
         src: screenshot3,

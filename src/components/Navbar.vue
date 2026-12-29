@@ -1,58 +1,67 @@
 <template>
-    <nav
-        class="fixed top-0 w-full bg-white shadow z-50 transition-transform duration-300"
-        :class="{ '-translate-y-full': isHidden && !isOpen }">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <nav class="fixed top-4 left-1/2 z-50 w-max max-w-[calc(100%-2rem)] -translate-x-1/2">
+        <div
+            class="flex items-center justify-between gap-2 overflow-hidden rounded-full border border-gray-100 bg-white px-3 py-2 shadow-lg shadow-gray-900/10 transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-xl hover:shadow-gray-900/20 md:gap-2 md:px-2 lg:gap-4 lg:px-4">
 
             <!-- Logo / Name -->
             <a @click="scrollToSection('home')"
-                class="font-normal text-lg hover:text-primary cursor-pointer flex items-center gap-3">
-                <img src="/favicon/favicon-32x32.png">
+                class="flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap font-normal text-base transition-colors duration-200 hover:text-primary lg:text-lg">
+                <img src="/favicon/favicon-32x32.png" class="h-7 w-7">
                 <span>Riyu R Pratama</span>
             </a>
 
             <!-- Desktop Menu -->
-            <div class="space-x-6 hidden md:flex">
-                <button @click="scrollToSection('about')" class="hover:text-primary">About</button>
-                <button @click="scrollToSection('skills')" class="hover:text-primary">Skills</button>
-                <button @click="scrollToSection('projects')" class="hover:text-primary">Projects</button>
-                <button @click="scrollToSection('product')" class="hover:text-primary">Product</button>
-                <button @click="scrollToSection('contact')" class="hover:text-primary">Contact</button>
+            <div class="hidden shrink-0 items-center gap-1 overflow-hidden transition-[max-width,opacity,transform] duration-300 md:flex"
+                :class="isCompact ? 'max-w-0 scale-x-0 opacity-0' : 'max-w-[32rem] scale-x-100 opacity-100'"
+                :aria-hidden="isCompact" :inert="isCompact">
+                <button @click="scrollToSection('about')"
+                    class="button-motion button-motion-subtle rounded-full px-2 py-2 text-xs hover:bg-gray-100 hover:text-primary lg:px-3 lg:text-sm">About</button>
+                <button @click="scrollToSection('skills')"
+                    class="button-motion button-motion-subtle rounded-full px-2 py-2 text-xs hover:bg-gray-100 hover:text-primary lg:px-3 lg:text-sm">Skills</button>
+                <button @click="scrollToSection('projects')"
+                    class="button-motion button-motion-subtle rounded-full px-2 py-2 text-xs hover:bg-gray-100 hover:text-primary lg:px-3 lg:text-sm">Projects</button>
+                <button @click="scrollToSection('product')"
+                    class="button-motion button-motion-subtle rounded-full px-2 py-2 text-xs hover:bg-gray-100 hover:text-primary lg:px-3 lg:text-sm">Product</button>
+                <button @click="scrollToSection('contact')"
+                    class="button-motion button-motion-subtle rounded-full px-2 py-2 text-xs hover:bg-gray-100 hover:text-primary lg:px-3 lg:text-sm">Contact</button>
             </div>
 
         </div>
 
-        <!-- Mobile Menu -->
-        <Transition name="slide-down">
-            <div v-if="isOpen" class="md:hidden border-t px-6 py-4 h-screen
-           flex flex-col items-center space-y-7 bg-white">
-                <button @click="handleClick('about')" class="w-full py-3 text-2xl text-center hover:text-primary">
-                    About
-                </button>
-                <button @click="handleClick('skills')" class="w-full py-3 text-2xl text-center hover:text-primary">
-                    Skills
-                </button>
-                <button @click="handleClick('projects')" class="w-full py-3 text-2xl text-center hover:text-primary">
-                    Projects
-                </button>
-                <button @click="handleClick('product')" class="w-full py-3 text-2xl text-center hover:text-primary">
-                    Product
-                </button>
-                <button @click="handleClick('contact')" class="w-full py-3 text-2xl text-center hover:text-primary">
-                    Contact
-                </button>
-            </div>
-        </Transition>
-
     </nav>
 
-    <!-- Hamburger Button (Mobile) -->
+    <!-- Mobile Menu -->
+    <Transition name="slide-down">
+        <div v-if="isOpen"
+            class="md:hidden fixed bottom-24 right-6 z-[60] flex w-56 flex-col items-center rounded-3xl border border-white/40 bg-white/40 px-4 py-3 shadow-lg shadow-gray-900/10 backdrop-blur-xl">
+            <button @click="handleClick('about')"
+                class="button-motion button-motion-subtle w-full rounded-full py-3 text-center hover:bg-white/40 hover:text-primary">
+                About
+            </button>
+            <button @click="handleClick('skills')"
+                class="button-motion button-motion-subtle w-full rounded-full py-3 text-center hover:bg-white/40 hover:text-primary">
+                Skills
+            </button>
+            <button @click="handleClick('projects')"
+                class="button-motion button-motion-subtle w-full rounded-full py-3 text-center hover:bg-white/40 hover:text-primary">
+                Projects
+            </button>
+            <button @click="handleClick('product')"
+                class="button-motion button-motion-subtle w-full rounded-full py-3 text-center hover:bg-white/40 hover:text-primary">
+                Product
+            </button>
+            <button @click="handleClick('contact')"
+                class="button-motion button-motion-subtle w-full rounded-full py-3 text-center hover:bg-white/40 hover:text-primary">
+                Contact
+            </button>
+        </div>
+    </Transition>
+
+    <!-- Floating Mobile Menu Button -->
     <button
-        class="md:hidden fixed bottom-6 right-6 z-[60] rounded-full bg-white p-4 shadow-lg focus:outline-none"
-        :aria-label="isOpen ? 'Close menu' : 'Open menu'"
-        :aria-expanded="isOpen"
-        @click="isOpen = !isOpen">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        class="button-motion button-motion-prominent md:hidden fixed bottom-6 right-6 z-[60] rounded-full border border-white/40 bg-white/50 p-4 shadow-lg shadow-gray-900/10 backdrop-blur-xl focus:outline-none"
+        :aria-label="isOpen ? 'Close menu' : 'Open menu'" :aria-expanded="isOpen" @click="isOpen = !isOpen">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" :d="isOpen
                 ? 'M6 18L18 6M6 6l12 12'
                 : 'M4 6h16M4 12h16M4 18h16'" />
@@ -64,18 +73,19 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 
 const isOpen = ref(false)
-const isHidden = ref(false)
+const isCompact = ref(false)
 let lastScrollY = 0
 
 const handleScroll = () => {
     const currentScrollY = window.scrollY
 
     if (currentScrollY <= 80) {
-        isHidden.value = false
+        isCompact.value = false
     } else if (currentScrollY > lastScrollY + 4) {
-        isHidden.value = true
+        isCompact.value = true
+        isOpen.value = false
     } else if (currentScrollY < lastScrollY - 4) {
-        isHidden.value = false
+        isCompact.value = false
     }
 
     lastScrollY = currentScrollY
@@ -83,6 +93,7 @@ const handleScroll = () => {
 
 onMounted(() => {
     lastScrollY = window.scrollY
+    isCompact.value = lastScrollY > 80
     window.addEventListener('scroll', handleScroll, { passive: true })
 })
 

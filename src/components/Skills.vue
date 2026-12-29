@@ -17,7 +17,7 @@
                         role="tab"
                         :aria-selected="selectedCategory === category"
                         @click="selectedCategory = category"
-                        :class="['skill-tab', selectedCategory === category && 'is-active']"
+                        :class="['skill-tab', 'button-motion', 'button-motion-subtle', selectedCategory === category && 'is-active']"
                     >
                         {{ category }}
                     </button>
@@ -99,14 +99,23 @@ const visibleSkills = computed(() =>
 
 .skills-eyebrow {
     margin-bottom: 0.5rem;
-    font-size: 0.625rem;
-    letter-spacing: 0.12em;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
 }
 
 .skills-heading {
     margin-bottom: 0.75rem;
-    font-size: 1.25rem;
-    line-height: 1.4;
+    color: #111827;
+    font-size: 1.875rem;
+    line-height: 1.2;
+}
+
+@media (min-width: 640px) {
+    .skills-heading {
+        font-size: 2.25rem;
+        line-height: 1.25;
+    }
 }
 
 .skills-layout {
@@ -133,7 +142,7 @@ const visibleSkills = computed(() =>
     padding: 0.65rem 0.35rem;
     border-bottom: 2px solid transparent;
     color: #4b5563;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     font-weight: 600;
     text-align: center;
     white-space: nowrap;
@@ -161,7 +170,7 @@ const visibleSkills = computed(() =>
     gap: 0.35rem;
     padding: 0.35rem 0.5rem;
     border-radius: 0.5rem;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     transition:
         color 180ms ease,
         border-color 180ms ease,
@@ -177,7 +186,7 @@ const visibleSkills = computed(() =>
 }
 
 .skill-icon {
-    font-size: 0.75rem;
+    font-size: 0.85rem;
 }
 
 .skill-enter-active,
@@ -205,14 +214,11 @@ const visibleSkills = computed(() =>
 
     .skills-eyebrow {
         margin-bottom: 0.5rem;
-        font-size: 0.875rem;
-        letter-spacing: 0.1em;
+        font-size: 0.75rem;
     }
 
     .skills-heading {
         margin-bottom: 2.5rem;
-        font-size: 2.25rem;
-        line-height: 1.25;
     }
 
     .skills-layout {

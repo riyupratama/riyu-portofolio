@@ -13,7 +13,7 @@
                     <br class="mt-3 pt-3">Want to know more about me?
                 </p>
                 <button @click="scrollToSection('about')"
-                    class=" inline-block bg-primary text-white px-6 py-3 rounded-xl shadow hover:bg-primaryHover">
+                    class="button-motion button-motion-prominent inline-block rounded-xl bg-primary px-6 py-3 text-white shadow hover:bg-primaryHover">
                     Get to Know Me
                 </button>
             </div>

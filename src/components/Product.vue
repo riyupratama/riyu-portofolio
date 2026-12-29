@@ -1,33 +1,36 @@
 <template>
-    <section id="product" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <div class="col-span-1">
-                <h2 class="text-3xl/tight font-bold text-gray-900 sm:text-4xl">My Products</h2>
-
-                <p class="mt-4 text-lg text-pretty text-gray-700">
+    <section id="product" class="bg-whiteSmoke py-16 md:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <header class="mx-auto mb-10 max-w-3xl text-center md:mb-12">
+                <p
+                    class="mb-3 inline-flex rounded-full bg-[#e8f5f2] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#117a65]">
+                    What I do
+                </p>
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">My Products</h2>
+                <p class="mt-4 text-base leading-7 text-gray-600 sm:text-lg">
                     I offer professional data entry services, front-end development using Vue.js, and back-end
                     development using Laravel to help build efficient and reliable web applications.
                 </p>
-            </div>
+            </header>
 
-            <div class="space-y-6">
-                <div v-for="product in Products" :key="product.title">
-                    <div class="flex items-start gap-4">
-                        <div class="shrink-0 rounded-lg bg-gray-100 p-3 text-gray-700">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="size-6">
-                                <path stroke-linecap="round" stroke-linejoin="round" :d="product.path">
-                                </path>
-                            </svg>
-                        </div>
-
-                        <div>
-                            <h3 class="text-lg font-semibold text-gray-900">{{ product.title }}</h3>
-
-                            <p class="mt-1 text-gray-700 text-lg">{{ product.desc }}</p>
-                        </div>
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <article v-for="product in Products" :key="product.title"
+                    class="group rounded-3xl border border-gray-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#a7ded3] hover:shadow-xl sm:p-7">
+                    <div
+                        class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e8f5f2] text-[#117a65] transition duration-300 group-hover:bg-[#117a65] group-hover:text-white">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" :d="product.path">
+                            </path>
+                        </svg>
                     </div>
-                </div>
+
+                    <h3
+                        class="mt-5 text-xl font-bold text-gray-900 transition-colors duration-300 group-hover:text-[#117a65]">
+                        {{ product.title }}
+                    </h3>
+                    <p class="mt-3 text-base leading-7 text-gray-600">{{ product.desc }}</p>
+                </article>
             </div>
         </div>
     </section>

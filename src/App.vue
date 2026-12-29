@@ -1,5 +1,6 @@
 <template>
   <div class="min-h-screen bg-whiteSmoke text-gray-800">
+    <CursorFollower />
     <Navbar />
     <Hero />
     <About />
@@ -23,4 +24,5 @@ import Footer from './components/Footer.vue'
 import DummyProjects from './components/DummyProjects.vue'
 import Skills from './components/Skills.vue'
 import Product from './components/Product.vue'
+import CursorFollower from './components/CursorFollower.vue'
 </script>
