@@ -1,21 +1,10 @@
-// Sample rows transcribed from project-1, project-2 and the brand totals in project-3.
+// Customer records and vehicle sales totals from the Excel samples.
 export const customers = [
   ['001', 'John Doe'],
   ['002', 'Jane Smith'],
   ['003', 'Michael Johnson'],
   ['004', 'Sarah Connor'],
   ['005', 'Emily Davis'],
-]
-
-export const vehicles = [
-  ['Date sold', '02 Jan 2026', '05 Jan 2026'],
-  ['Brand', 'Toyota', 'Honda'],
-  ['Model', 'RAV4', 'Civic'],
-  ['Type', 'SUV', 'Sedan'],
-  ['Color', 'Silver', 'Black'],
-  ['Year', '2023', '2021'],
-  ['Mileage', '12,500 mi', '35,000 mi'],
-  ['Sale price', '$27,000', '$18,500'],
 ]
 
 export const sales = [

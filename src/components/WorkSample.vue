@@ -1,6 +1,5 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import Arrow from './Arrow.vue'
 
 import { customers, sales, usd } from './workData.js'
 
@@ -23,22 +22,7 @@ onUnmounted(() => observer?.disconnect())
 
 <template>
   <figure ref="sample" class="sample" :class="[example, { visible }]">
-    <template v-if="example === 'split'">
-      <div class="raw">
-        <div>2026-01-02,Toyota,RAV4,SUV,Silver,2023,12500,27000</div>
-        <div>2026-01-05,Honda,Civic,Sedan,Black,2021,35000,18500</div>
-      </div>
-      <Arrow down class="mx-auto my-3 size-5 text-primary" />
-      <table aria-label="Four of the eight fields after splitting the data">
-        <thead><tr><th>Date sold</th><th>Brand</th><th>Model</th><th>Sale price</th></tr></thead>
-        <tbody>
-          <tr><td>02 Jan 2026</td><td>Toyota</td><td>RAV4</td><td>$27,000</td></tr>
-          <tr><td>05 Jan 2026</td><td>Honda</td><td>Civic</td><td>$18,500</td></tr>
-        </tbody>
-      </table>
-    </template>
-
-    <template v-else-if="example === 'cleanup'">
+    <template v-if="example === 'cleanup'">
       <figcaption>Customer records</figcaption>
       <ul class="sheet">
         <li v-for="[id, name] in customers.slice(1, 4)" :key="id">
@@ -68,31 +52,25 @@ onUnmounted(() => observer?.disconnect())
 
 <style scoped>
 .sample {
-  background: linear-gradient(130deg, #e1f2e9, #b7ddd1);
   padding: 6%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   container-type: inline-size;
 }
-.raw, table, .sheet {
-  font: 500 clamp(.72rem, 3.2cqw, .9rem)/1.55 ui-monospace, 'Liberation Mono', monospace;
+.sheet {
+  position: relative;
+  font-size: clamp(.72rem, 3.2cqw, .9rem);
+  font-weight: 650;
+  line-height: 1.55;
   border-radius: .65rem;
   overflow: hidden;
   background: white;
   box-shadow: 0 6px 20px #2040310c;
 }
-.raw { padding: 3% 4%; color: var(--muted); font-size: min(3cqw, .875rem); }
-table { border-collapse: separate; border-spacing: 0; }
-th, td { padding: 2% 3%; text-align: left; }
-th { background: #075b4c; color: white; font: 650 1em Manrope, sans-serif; }
-td { border-top: 1px solid #e5ede9; }
-tr > :last-child { text-align: right; }
-
 .cleanup { background: #e9efea; }
 .sales { background: #dcece9; }
 figcaption { font-weight: 700; font-size: .85rem; color: #32584e; margin-bottom: .8rem; }
-.sheet { position: relative; font-family: inherit; font-weight: 650; }
 li { display: grid; align-items: center; grid-template-columns: 3em 1fr auto; gap: 3%; padding: 0 5%; height: 3.1em; }
 li + li { border-top: 1px solid #e5ede9; }
 .code { font-family: ui-monospace, monospace; font-weight: 500; }
@@ -108,13 +86,6 @@ li + li { border-top: 1px solid #e5ede9; }
 .track span { display: block; height: .85em; border-radius: inherit; background: var(--green); transform-origin: left; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .visible .raw { animation: appear 420ms ease-out backwards; }
-  .visible .arrow { animation: appear 320ms 250ms ease-out backwards; }
-  .visible table { animation: appear 420ms 460ms ease-out backwards; }
-  .visible td { animation: appear 380ms 620ms ease-out backwards; }
-  .visible td:nth-child(2) { animation-delay: 700ms; }
-  .visible td:nth-child(3) { animation-delay: 780ms; }
-  .visible td:nth-child(4) { animation-delay: 860ms; }
   .visible .duplicate { animation: remove-copy 1.6s ease-in-out backwards; }
   .cleanup.visible li:nth-child(3) { animation: appear 400ms 1.2s ease-out backwards; }
   .visible .sheet svg { animation: appear 350ms 1.4s ease-out backwards; }

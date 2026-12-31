@@ -1,18 +1,12 @@
 <script setup>
 import { ref } from 'vue'
 import Arrow from './Arrow.vue'
+import DataTransformation from './DataTransformation.vue'
 import WorkSample from './WorkSample.vue'
 import PreviewDialog from './PreviewDialog.vue'
 import WorkDetails from './WorkDetails.vue'
 
 const work = [
-  {
-    title: 'One column, eight fields',
-    category: 'Data structuring',
-    description: 'I split vehicle sales records into eight Excel columns so I could filter by brand, compare prices and track sales by date.',
-    example: 'split',
-    action: 'View fields',
-  },
   {
     title: 'Cleaning a customer list',
     category: 'Data cleanup',
@@ -41,10 +35,11 @@ function showProject(project) {
   <section id="work" aria-labelledby="work-title" class="section">
     <h2 id="work-title">Selected work</h2>
     <div class="grid gap-5 md:grid-cols-2">
+      <DataTransformation />
       <article v-for="(project, index) in work" :key="project.title"
-        class="reveal panel relative grid grid-rows-[1fr_auto] overflow-hidden" :class="{ featured: index === 0 }">
+        class="reveal panel relative grid grid-rows-[1fr_auto] overflow-hidden">
         <div class="flex flex-col items-start p-6 lg:p-10">
-          <span class="label">0{{ index + 1 }} &nbsp; / &nbsp; Excel · {{ project.category }}</span>
+          <span class="label">0{{ index + 2 }} &nbsp; / &nbsp; Excel · {{ project.category }}</span>
           <h3 class="mb-3 mt-4">{{ project.title }}</h3>
           <p class="mb-4">{{ project.description }}</p>
           <button class="link mt-auto after:absolute after:inset-0 after:z-10"
@@ -64,16 +59,9 @@ function showProject(project) {
 </template>
 
 <style scoped>
-.featured { grid-column: 1 / -1; }
-.featured h3 { font-size: clamp(1.45rem, 2.2vw, 2rem); }
 article:focus-within, article:hover { border-color: #74ac9c; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   article { transition: translate 240ms ease, border-color 240ms; }
   article:hover { translate: 0 -4px; }
-}
-@media (min-width: 768px) {
-  .featured { grid-template-columns: 46% 54%; grid-template-rows: auto; }
-  .featured > div { justify-content: center; }
-  .featured button { margin-top: 0; }
 }
 </style>

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { customers, vehicles, sales, usd } from './workData.js'
+import { customers, sales, usd } from './workData.js'
 
 defineProps({ example: { type: String, required: true } })
 
@@ -64,18 +64,6 @@ function sort(key) {
             <td>{{ (total.margin * 100).toFixed(1) }}%</td>
           </tr>
         </tfoot>
-      </table>
-    </template>
-    <template v-else-if="example === 'split'">
-      <p class="label">Excel · Data structuring</p>
-      <p class="summary">I split each comma-separated record into eight fields. Here are two sales from the sample.</p>
-      <table aria-label="Eight fields from two vehicle sales">
-        <thead><tr><th>Field</th><th>Sale 01</th><th>Sale 02</th></tr></thead>
-        <tbody>
-          <tr v-for="[field, first, second] in vehicles" :key="field">
-            <th scope="row">{{ field }}</th><td>{{ first }}</td><td>{{ second }}</td>
-          </tr>
-        </tbody>
       </table>
     </template>
     <template v-else>
