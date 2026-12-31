@@ -3,48 +3,72 @@
 @tailwind components;
 @tailwind utilities;
 
-.button-motion {
-    transition:
-        transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
-        box-shadow 220ms ease,
-        background-color 220ms ease,
-        border-color 220ms ease,
-        color 220ms ease;
+.page {
+  width: min(86%, 1180px);
+  margin-inline: auto;
 }
 
-.button-motion:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(22, 160, 133, 0.2);
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: -6rem;
+  padding: .75rem;
+  background: white;
 }
 
-.button-motion:active {
-    transform: translateY(0) scale(0.97);
-    box-shadow: 0 4px 10px rgba(22, 160, 133, 0.16);
+.skip-link:focus { top: .75rem; }
+.section {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(1.65rem, 3vw, 2.75rem) clamp(2.5rem, 5vw, 4.5rem);
 }
 
-.button-motion:focus-visible {
-    outline: 2px solid #0f6655;
-    outline-offset: 3px;
+h1, h2, h3 {
+  font-weight: 720;
+  line-height: 1.18;
+  letter-spacing: -.045em;
+  text-wrap: balance;
 }
 
-.button-motion-subtle:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 5px 12px rgba(22, 160, 133, 0.15);
+h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); margin-bottom: 1.75rem; }
+h2::after { content: '.'; color: var(--green); }
+h3 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); }
+p { color: var(--muted); text-wrap: pretty; }
+
+.label {
+  color: var(--green);
+  font: 600 .75rem/1.45 ui-monospace, 'Liberation Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .115em;
 }
 
-.button-motion-prominent:hover {
-    transform: translateY(-3px) scale(1.025);
-    box-shadow: 0 12px 24px rgba(22, 160, 133, 0.28);
+.action, .link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  font-size: .9rem;
+  font-weight: 720;
+  min-height: 44px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .button-motion {
-        transition: none;
-    }
+.action {
+  background: var(--green);
+  color: white;
+  border-radius: .55rem;
+  padding: .85rem 1.35rem;
+  gap: 1.15rem;
+}
 
-    .button-motion:hover,
-    .button-motion:active {
-        transform: none;
-        box-shadow: none;
-    }
+.action:hover { background: #005945; }
+.link { color: var(--green); }
+.link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.panel { background: white; border: 1px solid var(--line); border-radius: 1.1rem; }
+
+@media (max-width: 767px) {
+  .page { width: 89%; }
+  .label { font-size: .66rem; letter-spacing: .09em; }
+  h2 { margin-bottom: 1.25rem; }
+  .link, .action { font-size: .84rem; }
+  .action { gap: .75rem; padding: .8rem 1rem; }
+  p { font-size: .95rem; }
 }
