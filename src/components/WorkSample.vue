@@ -2,19 +2,9 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import Arrow from './Arrow.vue'
 
-defineProps({ example: { type: String, required: true } })
+import { customers, sales, usd } from './workData.js'
 
-// Excerpts from the original workbooks shown in the project dialogs.
-const customers = [
-  ['002', 'Jane Smith'],
-  ['003', 'Michael Johnson'],
-  ['004', 'Sarah Connor'],
-]
-const sales = [
-  { brand: 'Ford', amount: 381000 },
-  { brand: 'BMW', amount: 310000 },
-  { brand: 'Tesla', amount: 290000 },
-]
+defineProps({ example: { type: String, required: true } })
 
 const sample = ref(null)
 const visible = ref(false)
@@ -51,7 +41,7 @@ onUnmounted(() => observer?.disconnect())
     <template v-else-if="example === 'cleanup'">
       <figcaption>Customer records</figcaption>
       <ul class="sheet">
-        <li v-for="[id, name] in customers" :key="id">
+        <li v-for="[id, name] in customers.slice(1, 4)" :key="id">
           <span class="code">{{ id }}</span>{{ name }}
           <svg width="18" height="18" fill="none" stroke="var(--green)" stroke-width="2" aria-hidden="true">
             <path d="m2 9 5 5 9-10" />
@@ -66,10 +56,10 @@ onUnmounted(() => observer?.disconnect())
     <template v-else>
       <figcaption>Top 3 brands by sales · USD</figcaption>
       <ul class="sheet">
-        <li v-for="row in sales" :key="row.brand">
+        <li v-for="row in sales.slice(0, 3)" :key="row.brand">
           {{ row.brand }}
           <span class="track"><span :style="{ width: row.amount / sales[0].amount * 100 + '%' }"></span></span>
-          <span class="code">${{ row.amount.toLocaleString('en-US') }}</span>
+          <span class="code">{{ usd(row.amount) }}</span>
         </li>
       </ul>
     </template>

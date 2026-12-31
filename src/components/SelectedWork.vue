@@ -3,9 +3,7 @@ import { ref } from 'vue'
 import Arrow from './Arrow.vue'
 import WorkSample from './WorkSample.vue'
 import PreviewDialog from './PreviewDialog.vue'
-import cleanup from '@/assets/img/project-1-full.webp'
-import parsing from '@/assets/img/project-2-full.webp'
-import pivot from '@/assets/img/project-3-full.webp'
+import WorkDetails from './WorkDetails.vue'
 
 const work = [
   {
@@ -13,24 +11,21 @@ const work = [
     category: 'Data structuring',
     description: 'I split vehicle sales records into eight Excel columns so I could filter by brand, compare prices and track sales by date.',
     example: 'split',
-    image: parsing,
-    alt: 'Comma-separated sales records split into date, brand, model, type, color, year, mileage and price.',
+    action: 'View fields',
   },
   {
     title: 'Cleaning a customer list',
     category: 'Data cleanup',
     description: 'I moved a customer list from Word to Excel, standardized names and dates, and removed duplicate entries.',
     example: 'cleanup',
-    image: cleanup,
-    alt: 'A Word table with duplicate records and the cleaned customer list in Excel.',
+    action: 'View sample',
   },
   {
-    title: 'Sales summaries with PivotTables',
+    title: 'Vehicle sales by brand',
     category: 'Data analysis',
-    description: 'I grouped vehicle sales by brand and color in Excel to compare revenue and count sales without scanning each row.',
+    description: 'I used an Excel PivotTable to compare sales and profit across six vehicle brands.',
     example: 'sales',
-    image: pivot,
-    alt: 'Excel PivotTables summarizing sales by vehicle brand and color.',
+    action: 'Explore PivotTable',
   },
 ]
 
@@ -53,8 +48,8 @@ function showProject(project) {
           <h3 class="mb-3 mt-4">{{ project.title }}</h3>
           <p class="mb-4">{{ project.description }}</p>
           <button class="link mt-auto after:absolute after:inset-0 after:z-10"
-            :aria-label="'View before and after for ' + project.title" @click="showProject(project)">
-            View before &amp; after <Arrow />
+            :aria-label="project.action + ' · ' + project.title" @click="showProject(project)">
+            {{ project.action }} <Arrow />
           </button>
         </div>
 
@@ -63,8 +58,7 @@ function showProject(project) {
     </div>
 
     <PreviewDialog ref="preview" :title="selected.title">
-      <p class="mx-auto max-w-2xl px-6 py-4">{{ selected.description }}</p>
-      <img :src="selected.image" :alt="selected.alt" width="720" height="1280" decoding="async" class="mx-auto">
+      <WorkDetails :example="selected.example" />
     </PreviewDialog>
   </section>
 </template>
