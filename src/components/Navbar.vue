@@ -92,4 +92,35 @@ nav a:hover { color: var(--green); }
   nav a:last-child { justify-content: space-between; margin-top: .5rem; }
   .brand img { width: 26px; }
 }
+
+nav a:not(:last-child) { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  nav.expanded { animation: appear 200ms ease-out; }
+  @media (min-width: 768px) {
+    nav a:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 4px;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: var(--green);
+      transition: transform 220ms ease;
+    }
+    nav a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+  }
+  @supports (animation-timeline: scroll()) {
+    header::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--green);
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 </style>

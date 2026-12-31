@@ -11,8 +11,15 @@ defineEmits(['open-cv'])
 <template>
   <section class="hero" aria-labelledby="headline">
     <div>
-      <p class="role label">Data Analyst &amp; Project Leader</p>
-      <h1 id="headline">I turn messy data<br>into <em>clear reports.</em></h1>
+      <p class="role label">
+        <svg aria-hidden="true" viewBox="0 0 54 24" width="54" height="24" fill="none">
+          <path pathLength="1" d="M2 20 14 12 22 16 34 6 41 10 51 3" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="51" cy="3" r="3" fill="currentColor" />
+        </svg>
+        Data Analyst &amp; Project Leader
+      </p>
+      <h1 id="headline"><span>I turn messy data</span> <span>into <em>clear reports.</em></span></h1>
       <p class="intro">
         Hi, I’m Riyu. I clean data, automate reports and track project progress
         with Excel, Python and PowerShell.
@@ -52,7 +59,7 @@ defineEmits(['open-cv'])
   padding-block: clamp(3rem, 5vw, 4.5rem) clamp(3rem, 4.4vw, 4rem);
 }
 .role { display: flex; align-items: center; gap: .75rem; }
-.role::before { content: ''; width: 1.8rem; height: 2px; background: currentColor; }
+h1 span { display: block; }
 h1 {
   font-size: min(5.8vw, 5.25rem);
   line-height: 1.07;
@@ -86,7 +93,7 @@ figcaption {
   margin-top: 1.4rem;
   color: var(--muted);
   font-size: .875rem;
-  animation-delay: 100ms;
+  animation-delay: 380ms;
 }
 strong { color: var(--ink); font-weight: 700; }
 @media (max-width: 767px) {
@@ -99,8 +106,23 @@ strong { color: var(--ink); font-weight: 700; }
   figcaption svg { margin-top: .1rem; }
   strong { display: block; }
   .role { gap: .5rem; }
-  .role::before { width: 1.2rem; }
+  .role svg { width: 2.45rem; }
   h1 { font-size: 10.75vw; margin: 1rem 0; }
   .intro { font-size: 1rem; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .role path { animation: draw 850ms ease-in-out backwards; stroke-dasharray: 1; }
+  .role circle { animation: pop 400ms 760ms backwards; transform-origin: 51px 3px; }
+  h1 span, .intro { animation: appear 580ms cubic-bezier(.17,.75,.3,1) backwards; }
+  h1 span + span { animation-delay: 120ms; }
+  .intro { animation-delay: 230ms; }
+  div.enter { animation-delay: 320ms; }
+  picture::before { animation: dots 850ms ease-out backwards; }
+  picture::after { animation: frame 700ms ease-out backwards; transform-origin: bottom left; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes pop { from { transform: scale(0); } 60% { transform: scale(1.4); } }
+@keyframes dots { from { transform: translate(-15%, 12%); opacity: 0; } }
+@keyframes frame { from { transform: scale(.15); opacity: 0; } }
 </style>

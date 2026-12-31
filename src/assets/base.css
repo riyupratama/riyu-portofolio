@@ -44,6 +44,12 @@ html:has(dialog[open]) { overflow: hidden; }
   :is(a, button):hover .arrow { transform: translate(2px, -2px); }
   :is(a, button):hover .arrow.down { transform: translateY(3px); }
 
+  .action:hover { transform: translateY(-2px); }
+  .action:active { transform: scale(.97); }
+  dialog[open] { animation: appear 220ms ease-out; }
+  dialog[open]::backdrop { animation: dim 220ms ease-out; }
+  @keyframes dim { from { opacity: 0; } }
+
   @supports (animation-timeline: view()) {
     .reveal {
       animation: appear linear backwards;

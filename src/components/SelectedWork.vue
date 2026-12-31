@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import Arrow from './Arrow.vue'
+import WorkSample from './WorkSample.vue'
 import PreviewDialog from './PreviewDialog.vue'
 import cleanup from '@/assets/img/project-1-full.webp'
 import parsing from '@/assets/img/project-2-full.webp'
@@ -11,6 +12,7 @@ const work = [
     title: 'One column, eight fields',
     category: 'Data structuring',
     description: 'I split vehicle sales records into eight Excel columns so I could filter by brand, compare prices and track sales by date.',
+    example: 'split',
     image: parsing,
     alt: 'Comma-separated sales records split into date, brand, model, type, color, year, mileage and price.',
   },
@@ -18,6 +20,7 @@ const work = [
     title: 'Cleaning a customer list',
     category: 'Data cleanup',
     description: 'I moved a customer list from Word to Excel, standardized names and dates, and removed duplicate entries.',
+    example: 'cleanup',
     image: cleanup,
     alt: 'A Word table with duplicate records and the cleaned customer list in Excel.',
   },
@@ -25,6 +28,7 @@ const work = [
     title: 'Sales summaries with PivotTables',
     category: 'Data analysis',
     description: 'I grouped vehicle sales by brand and color in Excel to compare revenue and count sales without scanning each row.',
+    example: 'sales',
     image: pivot,
     alt: 'Excel PivotTables summarizing sales by vehicle brand and color.',
   },
@@ -43,7 +47,7 @@ function showProject(project) {
     <h2 id="work-title">Selected work</h2>
     <div class="grid gap-5 md:grid-cols-2">
       <article v-for="(project, index) in work" :key="project.title"
-        class="reveal panel relative grid overflow-hidden" :class="{ featured: index === 0 }">
+        class="reveal panel relative grid grid-rows-[1fr_auto] overflow-hidden" :class="{ featured: index === 0 }">
         <div class="flex flex-col items-start p-6 lg:p-10">
           <span class="label">0{{ index + 1 }} &nbsp; / &nbsp; Excel · {{ project.category }}</span>
           <h3 class="mb-3 mt-4">{{ project.title }}</h3>
@@ -54,20 +58,7 @@ function showProject(project) {
           </button>
         </div>
 
-        <figure v-if="index === 0" class="sample" aria-label="Excerpt from the vehicle sales project">
-          <div class="raw">
-            <div>2026-01-02,Toyota,RAV4,SUV,Silver,2023,12500,27000</div>
-            <div>2026-01-05,Honda,Civic,Sedan,Black,2021,35000,18500</div>
-          </div>
-          <Arrow down class="mx-auto my-3 size-5 text-primary" />
-          <table aria-label="Four of the eight fields after splitting the data">
-            <thead><tr><th>Date sold</th><th>Brand</th><th>Model</th><th>Sale price</th></tr></thead>
-            <tbody>
-              <tr><td>02 Jan 2026</td><td>Toyota</td><td>RAV4</td><td>$27,000</td></tr>
-              <tr><td>05 Jan 2026</td><td>Honda</td><td>Civic</td><td>$18,500</td></tr>
-            </tbody>
-          </table>
-        </figure>
+        <WorkSample :example="project.example" />
       </article>
     </div>
 
@@ -82,29 +73,12 @@ function showProject(project) {
 .featured { grid-column: 1 / -1; }
 .featured h3 { font-size: clamp(1.45rem, 2.2vw, 2rem); }
 article:focus-within, article:hover { border-color: #74ac9c; }
-.sample {
-  background: linear-gradient(130deg, #e1f2e9, #b7ddd1);
-  padding: 6%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  container-type: inline-size;
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  article { transition: translate 240ms ease, border-color 240ms; }
+  article:hover { translate: 0 -4px; }
 }
-.raw, table {
-  font: 500 clamp(.72rem, 3.2cqw, .9rem)/1.55 ui-monospace, 'Liberation Mono', monospace;
-  border-radius: .65rem;
-  overflow: hidden;
-  background: white;
-  box-shadow: 0 6px 20px #2040310c;
-}
-.raw { padding: 3% 4%; color: var(--muted); font-size: min(3cqw, .875rem); }
-table { border-collapse: separate; border-spacing: 0; }
-th, td { padding: 2% 3%; text-align: left; }
-th { background: #075b4c; color: white; font: 650 1em Manrope, sans-serif; }
-td { border-top: 1px solid #e5ede9; }
-tr > :last-child { text-align: right; }
 @media (min-width: 768px) {
-  .featured { grid-template-columns: 46% 54%; }
+  .featured { grid-template-columns: 46% 54%; grid-template-rows: auto; }
   .featured > div { justify-content: center; }
   .featured button { margin-top: 0; }
 }
