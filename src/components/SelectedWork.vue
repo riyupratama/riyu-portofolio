@@ -2,9 +2,7 @@
 import { ref, shallowRef } from 'vue'
 import Arrow from './Arrow.vue'
 import DataTransformation from './DataTransformation.vue'
-import WorkSample from './WorkSample.vue'
 import PreviewDialog from './PreviewDialog.vue'
-import WorkDetails from './WorkDetails.vue'
 import DataCleaning from './projects/DataCleaning.vue'
 import FileAutomation from './projects/FileAutomation.vue'
 import FileChecking from './projects/FileChecking.vue'
@@ -42,7 +40,6 @@ const work = [
   },
 ]
 
-const personal = { title: 'Vehicle sales by brand', demo: WorkDetails }
 const preview = ref(null)
 const selected = shallowRef(work[0])
 function showProject(project) {
@@ -74,18 +71,6 @@ function showProject(project) {
       </article>
     </div>
 
-    <h2 class="mt-12">Personal project</h2>
-    <article class="project reveal panel relative grid items-center overflow-hidden md:grid-cols-2">
-      <div class="p-6 lg:px-9">
-        <span class="label">Excel · PivotTable</span>
-        <h3 class="my-3">{{ personal.title }}</h3>
-        <p>I compared sales, profit and margins across six vehicle brands using an Excel PivotTable.</p>
-        <button class="link mt-3 after:absolute after:inset-0 after:z-10" aria-haspopup="dialog"
-          @click="showProject(personal)">Explore PivotTable <Arrow /></button>
-      </div>
-      <WorkSample />
-    </article>
-
     <PreviewDialog ref="preview" :title="selected.title">
       <component :is="selected.demo" />
     </PreviewDialog>
@@ -102,7 +87,7 @@ function showProject(project) {
   min-height: 15.5rem;
 }
 @supports (grid-template-rows: subgrid) {
-  .project:has(.project-art) { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .project { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
 }
 .project:focus-within, .project:hover { border-color: #74ac9c; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
