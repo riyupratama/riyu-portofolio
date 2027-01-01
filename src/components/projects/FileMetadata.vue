@@ -1,41 +1,11 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { folders, scans } from './scans.js'
+import { countPages, folders, scans } from './scans.js'
 
 defineProps({ compact: Boolean })
 const folder = ref('All files')
 const rows = computed(() => folder.value === 'All files'
   ? scans : scans.filter(file => file.folder === folder.value))
-const exporting = ref(false)
-const error = ref('')
-
-async function downloadReport() {
-  const files = rows.value
-  const scope = folder.value.replace(' ', '-').toLowerCase()
-  exporting.value = true
-  error.value = ''
-  try {
-    const { default: writeExcel } = await import('write-excel-file/browser')
-    const header = ['File name', 'Pages', 'Full path', 'Size (KB)'].map(value => ({
-      value, fontWeight: 'bold', textColor: '#ffffff', backgroundColor: '#006c58',
-      height: 24, alignVertical: 'center',
-    }))
-    const data = files.map(({ name, pages, path, sizeKB }, i) =>
-      [name, pages, path, sizeKB].map(value => ({
-        value, backgroundColor: i % 2 ? '#edf6f0' : '#ffffff', height: 20, alignVertical: 'center',
-      })))
-    await writeExcel([header, ...data], {
-      sheet: 'QC sample',
-      columns: [24, 14, 44, 16].map(width => ({ width })),
-      stickyRowsCount: 1,
-      autoFilter: { from: { row: 1, column: 1 }, to: { row: data.length + 1, column: header.length } },
-    }).toFile('sample-qc-' + scope + '.xlsx')
-  } catch {
-    error.value = 'The Excel file could not be created. Please try again.'
-  } finally {
-    exporting.value = false
-  }
-}
 </script>
 
 <template>
@@ -45,19 +15,14 @@ async function downloadReport() {
     </div>
     <template v-else>
       <span class="label">Python · Sample QC report</span>
-      <p class="mt-2">Review the metadata from both folders or select one batch. The Excel download includes every file in the current view.</p>
+      <p class="mt-2">Review the metadata from both folders or select one batch.</p>
       <div class="toolbar">
         <div class="choices" role="group" aria-label="Report folder">
           <button v-for="name in ['All files', ...folders]" :key="name"
             :aria-pressed="folder === name" @click="folder = name">{{ name }}</button>
         </div>
-        <button class="action" :disabled="exporting" @click="downloadReport">
-          {{ exporting ? 'Preparing…' : 'Download Excel' }}
-          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor"
-            stroke-width="1.6" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
-        </button>
+        <span class="text-sm font-bold" role="status">{{ rows.length }} files · {{ countPages(rows) }} pages</span>
       </div>
-      <p v-if="error" role="alert">{{ error }}</p>
     </template>
     <div class="sheet">
       <table aria-label="Sample PDF metadata">
@@ -73,7 +38,6 @@ async function downloadReport() {
       </table>
     </div>
     <p v-if="compact" class="mt-2 text-xs">Preview · First 3 files</p>
-    <p v-else class="note" role="status">{{ rows.length }} files · 4 columns · .xlsx</p>
   </div>
 </template>
 
