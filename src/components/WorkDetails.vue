@@ -1,8 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { customers, sales, usd } from './workData.js'
-
-defineProps({ example: { type: String, required: true } })
+import { sales, usd } from './workData.js'
 
 const sortBy = ref('amount')
 const descending = ref(true)
@@ -30,52 +28,40 @@ function sort(key) {
 
 <template>
   <div class="detail">
-    <template v-if="example === 'sales'">
-      <p class="label">Excel PivotTable · Sample data in USD</p>
-      <p class="summary">
-        Ford led sales at <strong>$381,000</strong>. Chevrolet had the highest profit
-        margin at <strong>15.6%</strong> despite having the lowest sales.
-      </p>
-      <table aria-label="Vehicle sales and profit by brand in US dollars">
-        <thead>
-          <tr>
-            <th scope="col">Brand</th>
-            <th v-for="(label, key) in columns" :key="key" scope="col"
-              :aria-sort="sortBy === key ? (descending ? 'descending' : 'ascending') : undefined">
-              <button @click="sort(key)">
-                {{ label }} <span aria-hidden="true">{{ sortBy !== key ? '↕' : descending ? '↓' : '↑' }}</span>
-              </button>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in ranked" :key="row.brand">
-            <th scope="row">{{ row.brand }}</th>
-            <td>{{ usd(row.amount) }}</td>
-            <td>{{ usd(row.profit) }}</td>
-            <td>{{ (row.margin * 100).toFixed(1) }}%</td>
-          </tr>
-        </tbody>
-        <tfoot>
-          <tr>
-            <th scope="row">{{ total.brand }}</th>
-            <td>{{ usd(total.amount) }}</td>
-            <td>{{ usd(total.profit) }}</td>
-            <td>{{ (total.margin * 100).toFixed(1) }}%</td>
-          </tr>
-        </tfoot>
-      </table>
-    </template>
-    <template v-else>
-      <p class="label">Excel · Data cleanup</p>
-      <p class="summary">I standardized the names and removed the duplicate entry for customer 003. Each ID now appears once.</p>
-      <table aria-label="Sample of cleaned customer records">
-        <thead><tr><th>Customer ID</th><th>Full name</th></tr></thead>
-        <tbody>
-          <tr v-for="[id, name] in customers" :key="id"><th scope="row">{{ id }}</th><td>{{ name }}</td></tr>
-        </tbody>
-      </table>
-    </template>
+    <p class="label">Excel PivotTable · Sample data in USD</p>
+    <p class="summary">
+      Ford led sales at <strong>$381,000</strong>. Chevrolet had the highest profit
+      margin at <strong>15.6%</strong> despite having the lowest sales.
+    </p>
+    <table aria-label="Vehicle sales and profit by brand in US dollars">
+      <thead>
+        <tr>
+          <th scope="col">Brand</th>
+          <th v-for="(label, key) in columns" :key="key" scope="col"
+            :aria-sort="sortBy === key ? (descending ? 'descending' : 'ascending') : undefined">
+            <button @click="sort(key)">
+              {{ label }} <span aria-hidden="true">{{ sortBy !== key ? '↕' : descending ? '↓' : '↑' }}</span>
+            </button>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="row in ranked" :key="row.brand">
+          <th scope="row">{{ row.brand }}</th>
+          <td>{{ usd(row.amount) }}</td>
+          <td>{{ usd(row.profit) }}</td>
+          <td>{{ (row.margin * 100).toFixed(1) }}%</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">{{ total.brand }}</th>
+          <td>{{ usd(total.amount) }}</td>
+          <td>{{ usd(total.profit) }}</td>
+          <td>{{ (total.margin * 100).toFixed(1) }}%</td>
+        </tr>
+      </tfoot>
+    </table>
   </div>
 </template>
 

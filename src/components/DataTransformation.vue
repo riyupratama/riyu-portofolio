@@ -39,7 +39,7 @@ function openExample(example) {
   <article class="reveal panel col-span-full overflow-hidden">
     <div class="grid items-center gap-3 p-6 md:grid-cols-[minmax(max-content,2fr)_3fr] md:gap-8 lg:px-10 lg:py-8">
       <div>
-        <span class="label">01 &nbsp; / &nbsp; Excel · CSV &amp; JSON</span>
+        <span class="label">Excel · CSV &amp; JSON</span>
         <h3 class="mt-3">Data transformation</h3>
       </div>
       <p>

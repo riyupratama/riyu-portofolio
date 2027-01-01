@@ -1,12 +1,3 @@
-// Customer records and vehicle sales totals from the Excel samples.
-export const customers = [
-  ['001', 'John Doe'],
-  ['002', 'Jane Smith'],
-  ['003', 'Michael Johnson'],
-  ['004', 'Sarah Connor'],
-  ['005', 'Emily Davis'],
-]
-
 export const sales = [
   { brand: 'Ford', amount: 381000, cost: 328000 },
   { brand: 'BMW', amount: 310000, cost: 268500 },
