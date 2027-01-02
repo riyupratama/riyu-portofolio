@@ -143,7 +143,7 @@ header::before {
   background: inherit;
   z-index: -1;
 }
-.brand { font-size: clamp(1.06rem, 1.65vw, 1.32rem); font-weight: 800; gap: .5rem; letter-spacing: -.04em; }
+.brand { font-size: clamp(1.06rem, 1.65vw, 1.32rem); font-weight: 400; gap: .5rem; letter-spacing: -.04em; }
 nav { gap: clamp(1rem, 2.4vw, 2.4rem); }
 nav a { padding-block: .7rem; }
 nav a:hover, nav a[aria-current] { color: var(--green); }
