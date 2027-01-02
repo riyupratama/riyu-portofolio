@@ -2,7 +2,6 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import supremeEnergyImg from '@/assets/img/project-handle 1.jpeg'
 import sefasImg from '@/assets/img/project-handle 2.jpeg'
-import nsheImg from '@/assets/img/project-handle 3.jpeg'
 import batubaraBelsImg from '@/assets/img/project-handle 4.jpeg'
 import guerlainImg from '@/assets/img/project-handle 5.jpeg'
 import exortDigitalImg from '@/assets/img/project-handle 6.jpeg'
@@ -29,7 +28,6 @@ const projects = [
 const handledProjects = [
   { name: 'Supreme Energy', image: supremeEnergyImg },
   { name: 'Sefas', image: sefasImg },
-  { name: 'North Sumatera Hydro Energy', image: nsheImg },
   { name: 'Law Office Batubara & Bels', image: batubaraBelsImg },
   { name: 'Guerlain', image: guerlainImg },
   { name: 'Exort Digital', image: exortDigitalImg },
@@ -66,9 +64,9 @@ onUnmounted(() => observer?.disconnect())
       <p>{{ project.desc }}</p>
     </article>
     <h3 class="mb-5 mt-8 text-lg">Other organizations I’ve worked with</h3>
-    <ul ref="logos" class="flex flex-wrap justify-center gap-3">
+    <ul ref="logos" class="grid grid-cols-3 gap-3 lg:grid-cols-6">
       <li v-for="project in handledProjects" :key="project.name"
-        class="flex h-24 min-w-0 basis-[29%] items-center justify-center rounded-xl bg-white p-2 sm:basis-[21%] lg:flex-1">
+        class="flex h-24 min-w-0 items-center justify-center rounded-xl bg-white p-2">
         <span v-if="!showLogos" class="text-center text-xs">{{ project.name }}</span>
         <img v-else :src="project.image" :alt="project.name" :title="project.name" loading="lazy"
           decoding="async" width="140" height="80" class="h-full w-full object-contain">

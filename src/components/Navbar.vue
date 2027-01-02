@@ -1,9 +1,20 @@
 <script setup>
-import { ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import Arrow from './Arrow.vue'
 
 const expanded = ref(false)
 const menu = ref(null)
+const floating = ref(false)
+
+function updateHeader() {
+  floating.value = window.scrollY > 16
+}
+
+onMounted(() => {
+  updateHeader()
+  window.addEventListener('scroll', updateHeader, { passive: true })
+})
+onUnmounted(() => window.removeEventListener('scroll', updateHeader))
 
 function onFocusOut(event) {
   if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
@@ -14,21 +25,24 @@ function onFocusOut(event) {
 function closeMenu() {
   if (!expanded.value) return
   expanded.value = false
-  menu.value.focus()
+  menu.value.focus({ preventScroll: true })
 }
 </script>
 
 <template>
-  <header @keydown.esc="closeMenu" @focusout="onFocusOut">
+  <header :class="{ floating }" @keydown.esc="closeMenu" @focusout="onFocusOut">
     <a href="#home" class="brand" @click="expanded = false">
       <img src="/favicon/navbar-logo-48.png" width="32" height="32" alt="" class="mix-blend-multiply">
       Riyu Pratama
     </a>
-    <button class="flex min-h-11 items-center gap-2 md:hidden" ref="menu"
+    <button ref="menu" type="button" class="toggle grid size-11 place-items-center rounded-full md:hidden"
+      :aria-label="expanded ? 'Close navigation' : 'Open navigation'"
       aria-controls="navigation" :aria-expanded="expanded" @click="expanded = !expanded">
-      {{ expanded ? 'Close' : 'Menu' }}
-      <svg width="18" height="18" aria-hidden="true" stroke="currentColor" stroke-width="1.7">
-        <path :d="expanded ? 'M3 3L15 15M3 15L15 3' : 'M1 6H17M1 12H17'" />
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor"
+        stroke-width="1.9" stroke-linecap="round">
+        <path d="M3 6h18" />
+        <path d="M3 12h18" />
+        <path d="M3 18h18" />
       </svg>
     </button>
     <nav id="navigation" aria-label="Main" :class="{ expanded }" @click="expanded = false">
@@ -73,6 +87,28 @@ nav { gap: clamp(1rem, 2.4vw, 2.4rem); }
 nav a { padding-block: .7rem; }
 nav a:hover { color: var(--green); }
 @media (max-width: 767px) {
+  /* Keep the header height stable so anchor links and the dropdown stay aligned. */
+  header { background: transparent; box-shadow: none; }
+  header::before {
+    inset: 0 -5.5vw;
+    background: var(--paper);
+    clip-path: none;
+    box-shadow: 0 -1px var(--line) inset;
+  }
+  header.floating { padding: .5rem .55rem 0 1.05rem; }
+  header.floating::before {
+    inset: .625rem 0 .125rem;
+    border-radius: 2rem;
+    background: rgb(251 252 248 / 96%);
+    box-shadow: inset 0 0 0 1px #ffffffda, 0 0 0 1px #154e3c14, 0 6px 20px #0e39251a;
+  }
+  header.floating::after { inset: auto 1.9rem .125rem; border-radius: 1rem; }
+  .toggle { margin-right: -.6rem; }
+  .floating .toggle { margin-right: 0; }
+  .toggle path { transform-origin: center; }
+  .toggle[aria-expanded="true"] path:first-child { transform: rotate(45deg) translateY(6px); }
+  .toggle[aria-expanded="true"] path:nth-child(2) { opacity: 0; }
+  .toggle[aria-expanded="true"] path:last-child { transform: rotate(-45deg) translateY(-6px); }
   nav {
     display: none;
     position: absolute;
@@ -88,9 +124,32 @@ nav a:hover { color: var(--green); }
     padding: .7rem 1.25rem 1.2rem;
     gap: .25rem;
   }
+  .floating nav {
+    top: calc(100% + .45rem);
+    max-height: calc(100dvh - var(--nav) - 1rem);
+    border-radius: 1.25rem;
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    header.floating::before, .floating nav {
+      background: rgb(251 253 249 / 76%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      backdrop-filter: blur(18px) saturate(150%);
+    }
+    .floating nav { background: rgb(251 253 249 / 91%); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    header { transition: padding 240ms ease; }
+    header::before {
+      transition: inset 240ms ease, border-radius 240ms ease, background-color 240ms ease, box-shadow 240ms ease;
+    }
+    .toggle { transition: margin 240ms ease; }
+    .toggle path { transition: transform 200ms ease, opacity 150ms ease; }
+  }
   nav.expanded { display: grid; }
   nav a:last-child { justify-content: space-between; margin-top: .5rem; }
-  .brand img { width: 26px; }
+  .brand img { width: 28px; }
+  /* Blending the logo with the page isolates the header from the backdrop. */
+  .floating .brand img { mix-blend-mode: normal; border-radius: 50%; }
 }
 
 nav a:not(:last-child) { position: relative; }
