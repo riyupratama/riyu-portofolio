@@ -89,6 +89,11 @@ dl div + div { border-left: 1px solid #c2d8cf; }
   .graph.in-view .bar span, .work-demo:not(.mini) .bar span {
     animation: grow 520ms calc(var(--i) * 65ms) cubic-bezier(.2,.8,.25,1) backwards;
   }
+  .mini .graph.in-view .bar span {
+    animation-duration: 900ms;
+    animation-delay: calc(var(--i) * 80ms);
+    animation-timing-function: cubic-bezier(.32,.08,.22,1);
+  }
   @keyframes grow { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
 }
 @media (max-width: 380px) {

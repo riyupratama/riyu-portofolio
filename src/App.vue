@@ -46,11 +46,16 @@ onMounted(() => {
   observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue
-      entry.target.classList.add('in-view')
+      entry.target.classList.replace('awaiting-entry', 'in-view')
       observer.unobserve(entry.target)
     }
+  }, { rootMargin: '0px 0px -84px' })
+
+  // Only hide elements after confirming that the observer can reveal them.
+  document.querySelectorAll('main :is(.reveal, [data-animate])').forEach(el => {
+    el.classList.add('awaiting-entry')
+    observer.observe(el)
   })
-  document.querySelectorAll('main :is(.reveal, [data-animate])').forEach(el => observer.observe(el))
 })
 onUnmounted(() => observer?.disconnect())
 </script>

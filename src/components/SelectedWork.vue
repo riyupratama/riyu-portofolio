@@ -99,6 +99,7 @@ function showProject(project) {
   .project:not(.wide) { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
 }
 @media (min-width: 768px) {
+  .project:nth-of-type(odd):not(.wide) { --delay: 120ms; }
   .project.wide { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
   .wide > div:first-child { justify-content: center; padding-block: 2rem; }
   .wide .link { margin-top: 0; }

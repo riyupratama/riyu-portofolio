@@ -36,12 +36,12 @@ const services = [
 
 <style scoped>
 @media (min-width: 768px) {
-  article { --delay: calc(var(--i) * 85ms); }
+  article { --delay: calc(var(--i) * 120ms); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .in-view path {
     stroke-dasharray: 1;
-    animation: trace 730ms var(--delay, 0ms) ease-out backwards;
+    animation: trace 1050ms var(--delay, 0ms) ease-out backwards;
   }
   @keyframes trace { from { stroke-dashoffset: 1; } }
 }

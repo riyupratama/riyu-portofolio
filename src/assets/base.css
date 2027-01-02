@@ -49,11 +49,15 @@ html:has(dialog[open]) { overflow: hidden; }
   dialog[open]::backdrop { animation: dim 220ms ease-out; }
   @keyframes dim { from { opacity: 0; } }
 
-  .reveal.in-view {
-    animation: rise 500ms var(--delay, 0ms) cubic-bezier(.2,.8,.25,1) backwards;
+  @media screen {
+    .awaiting-entry:not(:focus-within), .awaiting-entry:focus { opacity: 0; pointer-events: none; }
+    .reveal.in-view {
+      animation: rise 950ms var(--delay, 0ms) cubic-bezier(.32,.08,.22,1) backwards;
+    }
+    .reveal.in-view:has(:focus-visible) { animation-duration: 0s; animation-delay: 0s; }
   }
   @keyframes rise {
-    from { opacity: 0; transform: translateY(20px); }
+    from { opacity: 0; transform: translateY(32px); }
   }
   :is(a.link, .example, .choices button):active, .project:active .mini { scale: .98; }
   .project .mini { transition: scale 160ms; }
