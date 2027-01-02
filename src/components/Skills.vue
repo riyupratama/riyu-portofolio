@@ -2,8 +2,8 @@
 import { ref } from 'vue'
 
 const groups = {
-  Analysis: ['Excel', 'SQL', 'Power Query', 'Pandas', 'MySQL'],
-  Visualization: ['Power BI', 'Looker Studio', 'Google Sheets', 'Excel'],
+  Analysis: ['Excel', 'Google Sheets', 'SQL', 'Power Query', 'Pandas', 'MySQL'],
+  Visualization: ['Power BI', 'Looker Studio'],
   Automation: ['Python', 'PowerShell', 'Prompt Engineering'],
   Development: ['Vue.js', 'Laravel', 'JavaScript', 'Tailwind CSS', 'Bootstrap', 'Git', 'GitHub'],
   Operations: ['Project Management', 'Document Control'],
