@@ -8,8 +8,6 @@ export default {
     extend: {
       colors: {
         primary: "#0f6655",
-        primaryHover: "#0b5547",
-        whiteSmoke: "#ecf0f1",
       }
     },
   },
