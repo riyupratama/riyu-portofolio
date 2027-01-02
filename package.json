@@ -11,9 +11,7 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
-    "@fortawesome/free-brands-svg-icons": "^7.3.1",
-    "@fortawesome/free-solid-svg-icons": "^7.3.1",
-    "@fortawesome/vue-fontawesome": "^3.3.3",
+    "@fontsource-variable/manrope": "^6.0.0",
     "vue": "^3.5.27"
   },
   "devDependencies": {
