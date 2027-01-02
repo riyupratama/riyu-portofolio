@@ -76,7 +76,7 @@ function closeMenu() {
     <nav id="navigation" aria-label="Main" :class="{ expanded }" @click="expanded = false">
       <a v-for="(link, i) in links" :key="link.id" :href="'#' + link.id"
         :aria-current="current === link.id ? 'location' : undefined" :style="{ '--i': i }"
-        :class="{ 'inline-flex items-center gap-3 rounded-lg border border-[#94aea3] px-4': link.id === 'contact' }">
+        :class="{ 'magnetic inline-flex items-center gap-3 rounded-lg border border-[#94aea3] px-4': link.id === 'contact' }">
         {{ link.label }} <Arrow v-if="link.id === 'contact'" />
       </a>
     </nav>

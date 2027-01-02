@@ -30,7 +30,7 @@ defineEmits(['open-cv'])
         with Excel, Python and PowerShell.
       </p>
       <div class="enter mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 md:mt-8 md:gap-x-8">
-        <a href="#work" class="action">View my work <Arrow down /></a>
+        <a href="#work" class="action magnetic">View my work <Arrow down /></a>
         <button class="link" @click="$emit('open-cv')">View CV <Arrow /></button>
       </div>
     </div>

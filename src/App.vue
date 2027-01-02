@@ -1,5 +1,7 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
+import { usePageScroll } from './composables/usePageScroll'
+import PointerEffects from './components/PointerEffects.vue'
 import Navbar from './components/Navbar.vue'
 import Hero from './components/Hero.vue'
 import SelectedWork from './components/SelectedWork.vue'
@@ -13,12 +15,13 @@ import PreviewDialog from './components/PreviewDialog.vue'
 import cvUrl from '@/assets/items/CV - Riyu Rahmat Pratama.pdf'
 
 const cv = ref(null)
+const scrollToSection = usePageScroll()
 
-function goToSection(target, behavior = 'auto') {
+function goToSection(target, instant = false) {
   // Preserve the keyboard tab order of a native anchor jump.
   target.tabIndex = -1
   target.focus({ preventScroll: true })
-  target.scrollIntoView({ behavior, block: 'start' })
+  scrollToSection(target, instant)
   if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
 }
 
@@ -37,7 +40,7 @@ let observer
 onMounted(() => {
   // Old bookmarks still land on the right section.
   const target = location.hash ? document.getElementById(location.hash.slice(1)) : null
-  if (target?.matches('#home, #intro, main > section')) goToSection(target, 'instant')
+  if (target?.matches('#home, #intro, main > section')) goToSection(target, true)
 
   if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return
   observer = new IntersectionObserver(entries => {
@@ -56,6 +59,7 @@ onUnmounted(() => observer?.disconnect())
   <div class="page" id="home" @click="followSectionLink">
     <a class="skip-link" href="#intro">Skip to content</a>
     <Navbar />
+    <PointerEffects />
     <main id="intro">
       <Hero @open-cv="cv.open()" />
       <SelectedWork />

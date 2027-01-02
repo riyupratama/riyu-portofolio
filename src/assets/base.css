@@ -37,7 +37,6 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
   .enter { animation: appear 450ms ease-out backwards; }
   a, button { transition: color 180ms, background-color 180ms, transform 180ms, scale 160ms; }
   .arrow { transition: transform 200ms ease; }
