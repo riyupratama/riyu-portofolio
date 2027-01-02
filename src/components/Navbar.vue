@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import Arrow from './Arrow.vue'
 
+const header = ref(null)
 const expanded = ref(false)
 const menu = ref(null)
 const floating = ref(false)
@@ -15,20 +16,54 @@ const links = [
   { id: 'contact', label: 'Get in touch' },
 ]
 let sections = []
+let destination
+let servicesSince = 0
+let contactTimer
 
 function updateHeader(event) {
-  if (event?.type === 'focusin' && !sections.includes(event.target)) return
-  floating.value = window.scrollY > 16
-  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
-  const marker = Math.max(96, window.innerHeight * .24)
-  // The last sections can share the same scroll position on tall screens.
-  const focused = document.activeElement
-  if (atEnd) {
-    current.value = sections.includes(focused) && focused.getBoundingClientRect().top >= 0
-      ? focused.id : 'contact'
-    return
+  if (event?.type === 'focusin') {
+    destination = sections.includes(event.target) ? event.target : null
+    if (!destination) return
   }
-  current.value = sections.find(section => section.getBoundingClientRect().top <= marker)?.id ?? ''
+  clearTimeout(contactTimer)
+  floating.value = window.scrollY > 16
+  const { scrollHeight, clientHeight, clientWidth } = document.documentElement
+  const end = scrollHeight - clientHeight
+  const marker = Math.max(96, clientHeight * .24)
+
+  // Explicit links can share a landing position near the bottom of the page.
+  if (destination) {
+    const landing = Math.min(end, destination.offsetTop - header.value.offsetHeight)
+    if (Math.abs(window.scrollY - landing) <= .5) {
+      current.value = destination.id
+      destination = null
+      return
+    }
+  }
+
+  // Work backwards from the footer. On desktop, reserve scroll distance for
+  // short sections that cannot reach the usual marker before the page ends.
+  let start = end
+  for (const section of sections) {
+    if (clientWidth >= 768 && section.id !== 'contact') {
+      start -= Math.min(240, section.offsetHeight * .7)
+    }
+    start = Math.min(start, section.offsetTop - marker)
+    if (window.scrollY >= start - 1) {
+      // Keep a quick wheel flick from cutting off the Services underline.
+      if (clientWidth >= 768 && current.value === 'product' && section.id === 'contact') {
+        const remaining = 550 - (performance.now() - servicesSince)
+        if (remaining > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          contactTimer = setTimeout(updateHeader, Math.ceil(remaining))
+          return
+        }
+      }
+      if (section.id === 'product' && current.value !== 'product') servicesSince = performance.now()
+      current.value = section.id
+      return
+    }
+  }
+  current.value = ''
 }
 
 onMounted(() => {
@@ -39,6 +74,7 @@ onMounted(() => {
   window.addEventListener('focusin', updateHeader)
 })
 onUnmounted(() => {
+  clearTimeout(contactTimer)
   window.removeEventListener('scroll', updateHeader)
   window.removeEventListener('resize', updateHeader)
   window.removeEventListener('focusin', updateHeader)
@@ -58,7 +94,7 @@ function closeMenu() {
 </script>
 
 <template>
-  <header :class="{ floating }" @keydown.esc="closeMenu" @focusout="onFocusOut">
+  <header ref="header" :class="{ floating }" @keydown.esc="closeMenu" @focusout="onFocusOut">
     <a href="#home" class="brand" @click="expanded = false">
       <img src="/favicon/navbar-logo-48.png" width="32" height="32" alt="" class="mix-blend-multiply">
       Riyu Pratama

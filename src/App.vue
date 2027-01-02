@@ -65,7 +65,8 @@ onUnmounted(() => observer?.disconnect())
     <a class="skip-link" href="#intro">Skip to content</a>
     <Navbar />
     <PointerEffects />
-    <main id="intro">
+    <!-- Keep stretched card links below the sticky navigation after their animations end. -->
+    <main id="intro" class="isolate">
       <Hero @open-cv="cv.open()" />
       <SelectedWork />
       <Projects />
