@@ -44,8 +44,8 @@ const format = value => value.toLocaleString('en-US')
       </dl>
       <p class="mt-5 text-sm">Select a day to compare digitized pages with the daily target.</p>
     </template>
-    <div class="graph">
-      <div v-for="(day, i) in days" :key="day[0]" class="column">
+    <div class="graph" :data-animate="compact || undefined">
+      <div v-for="(day, i) in days" :key="day[0]" class="column" :style="{ '--i': i }">
         <component :is="compact ? 'div' : 'button'" class="bar"
           :aria-label="day[1] + ', ' + totals[i] + ' pages'" :aria-pressed="compact ? undefined : selected === i"
           @click="selected = i">
@@ -84,7 +84,13 @@ dl div + div { border-left: 1px solid #c2d8cf; }
 .insight { margin-top: 1rem; padding: .9rem 1rem; font-size: .9rem; border-radius: .75rem; background: #f3f6f3; }
 .mini .graph { height: 6rem; }
 .mini .bar strong { font-size: .65rem; }
-@media (prefers-reduced-motion: no-preference) { .bar span { transition: height .35s ease; } }
+@media (prefers-reduced-motion: no-preference) {
+  .bar span { transition: height .35s ease; }
+  .graph.in-view .bar span, .work-demo:not(.mini) .bar span {
+    animation: grow 520ms calc(var(--i) * 65ms) cubic-bezier(.2,.8,.25,1) backwards;
+  }
+  @keyframes grow { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+}
 @media (max-width: 380px) {
   .mini .bar strong { display: none; }
   .bar span { width: 80%; }

@@ -5,16 +5,44 @@ import Arrow from './Arrow.vue'
 const expanded = ref(false)
 const menu = ref(null)
 const floating = ref(false)
+const current = ref('')
+const links = [
+  { id: 'work', label: 'Work' },
+  { id: 'projects', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'about', label: 'About' },
+  { id: 'product', label: 'Services' },
+  { id: 'contact', label: 'Get in touch' },
+]
+let sections = []
 
-function updateHeader() {
+function updateHeader(event) {
+  if (event?.type === 'focusin' && !sections.includes(event.target)) return
   floating.value = window.scrollY > 16
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+  const marker = Math.max(96, window.innerHeight * .24)
+  // The last sections can share the same scroll position on tall screens.
+  const focused = document.activeElement
+  if (atEnd) {
+    current.value = sections.includes(focused) && focused.getBoundingClientRect().top >= 0
+      ? focused.id : 'contact'
+    return
+  }
+  current.value = sections.find(section => section.getBoundingClientRect().top <= marker)?.id ?? ''
 }
 
 onMounted(() => {
+  sections = links.map(link => document.getElementById(link.id)).reverse()
   updateHeader()
   window.addEventListener('scroll', updateHeader, { passive: true })
+  window.addEventListener('resize', updateHeader)
+  window.addEventListener('focusin', updateHeader)
 })
-onUnmounted(() => window.removeEventListener('scroll', updateHeader))
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateHeader)
+  window.removeEventListener('resize', updateHeader)
+  window.removeEventListener('focusin', updateHeader)
+})
 
 function onFocusOut(event) {
   if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
@@ -46,13 +74,10 @@ function closeMenu() {
       </svg>
     </button>
     <nav id="navigation" aria-label="Main" :class="{ expanded }" @click="expanded = false">
-      <a href="#work">Work</a>
-      <a href="#projects">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#about">About</a>
-      <a href="#product">Services</a>
-      <a href="#contact" class="inline-flex items-center gap-3 rounded-lg border border-[#94aea3] px-4">
-        Get in touch <Arrow />
+      <a v-for="(link, i) in links" :key="link.id" :href="'#' + link.id"
+        :aria-current="current === link.id ? 'location' : undefined" :style="{ '--i': i }"
+        :class="{ 'inline-flex items-center gap-3 rounded-lg border border-[#94aea3] px-4': link.id === 'contact' }">
+        {{ link.label }} <Arrow v-if="link.id === 'contact'" />
       </a>
     </nav>
     <div v-if="expanded" aria-hidden="true" class="fixed inset-x-0 bottom-0 top-[var(--nav)] -z-10 md:hidden"
@@ -85,7 +110,8 @@ header::before {
 .brand { font-size: clamp(1.06rem, 1.65vw, 1.32rem); font-weight: 800; gap: .5rem; letter-spacing: -.04em; }
 nav { gap: clamp(1rem, 2.4vw, 2.4rem); }
 nav a { padding-block: .7rem; }
-nav a:hover { color: var(--green); }
+nav a:hover, nav a[aria-current] { color: var(--green); }
+nav a:last-child[aria-current] { background: var(--green); color: white; border-color: var(--green); }
 @media (max-width: 767px) {
   /* Keep the header height stable so anchor links and the dropdown stay aligned. */
   header { background: transparent; box-shadow: none; }
@@ -110,7 +136,10 @@ nav a:hover { color: var(--green); }
   .toggle[aria-expanded="true"] path:nth-child(2) { opacity: 0; }
   .toggle[aria-expanded="true"] path:last-child { transform: rotate(-45deg) translateY(-6px); }
   nav {
-    display: none;
+    display: grid;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
     position: absolute;
     top: 100%;
     left: 0;
@@ -142,10 +171,27 @@ nav a:hover { color: var(--green); }
     header::before {
       transition: inset 240ms ease, border-radius 240ms ease, background-color 240ms ease, box-shadow 240ms ease;
     }
-    .toggle { transition: margin 240ms ease; }
+    .toggle { transition: margin 240ms ease, background-color 180ms, scale 160ms; }
+    .toggle:active { scale: .88; background-color: #00755e19; }
     .toggle path { transition: transform 200ms ease, opacity 150ms ease; }
+    nav {
+      transform-origin: top right;
+      transform: translateY(-8px) scale(.97);
+      transition: opacity 160ms, transform 200ms ease-out, visibility 160ms;
+    }
+    nav.expanded { transform: none; }
+    nav.expanded a { animation: appear 220ms calc(var(--i) * 28ms) ease-out backwards; }
   }
-  nav.expanded { display: grid; }
+  nav.expanded { visibility: visible; opacity: 1; pointer-events: auto; }
+  nav a:not(:last-child)[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset: calc(50% - 3px) .5rem auto auto;
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+  }
   nav a:last-child { justify-content: space-between; margin-top: .5rem; }
   .brand img { width: 28px; }
   /* Blending the logo with the page isolates the header from the backdrop. */
@@ -153,20 +199,21 @@ nav a:hover { color: var(--green); }
 }
 
 nav a:not(:last-child) { position: relative; }
+@media (min-width: 768px) {
+  nav a:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 4px;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: var(--green);
+  }
+  nav a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
+}
 @media (prefers-reduced-motion: no-preference) {
-  nav.expanded { animation: appear 200ms ease-out; }
   @media (min-width: 768px) {
-    nav a:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      inset: auto 0 4px;
-      height: 2px;
-      transform: scaleX(0);
-      transform-origin: left;
-      background: var(--green);
-      transition: transform 220ms ease;
-    }
-    nav a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+    nav a:not(:last-child)::after { transition: transform 220ms ease; }
   }
   @supports (animation-timeline: scroll()) {
     header::after {

@@ -22,10 +22,10 @@ const services = [
   <section id="product" class="section">
     <h2>Services</h2>
     <div class="grid gap-8 md:grid-cols-3 lg:gap-14">
-      <article class="reveal" v-for="service in services" :key="service.title">
+      <article class="reveal" v-for="(service, i) in services" :key="service.title" :style="{ '--i': i }">
         <svg aria-hidden="true" class="size-7 text-primary" fill="none" viewBox="0 0 24 24"
           stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor">
-          <path :d="service.path" />
+          <path :d="service.path" pathLength="1" />
         </svg>
         <h3 class="mb-3 mt-4 text-xl">{{ service.title }}</h3>
         <p>{{ service.desc }}</p>
@@ -33,3 +33,16 @@ const services = [
     </div>
   </section>
 </template>
+
+<style scoped>
+@media (min-width: 768px) {
+  article { --delay: calc(var(--i) * 85ms); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .in-view path {
+    stroke-dasharray: 1;
+    animation: trace 730ms var(--delay, 0ms) ease-out backwards;
+  }
+  @keyframes trace { from { stroke-dashoffset: 1; } }
+}
+</style>

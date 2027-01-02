@@ -65,8 +65,8 @@ onUnmounted(() => observer?.disconnect())
     </article>
     <h3 class="mb-5 mt-8 text-lg">Other organizations I’ve worked with</h3>
     <ul ref="logos" class="grid grid-cols-3 gap-3 lg:grid-cols-6">
-      <li v-for="project in handledProjects" :key="project.name"
-        class="flex h-24 min-w-0 items-center justify-center rounded-xl bg-white p-2">
+      <li v-for="(project, i) in handledProjects" :key="project.name" :style="{ '--delay': i * 45 + 'ms' }"
+        class="reveal flex h-24 min-w-0 items-center justify-center rounded-xl bg-white p-2">
         <span v-if="!showLogos" class="text-center text-xs">{{ project.name }}</span>
         <img v-else :src="project.image" :alt="project.name" :title="project.name" loading="lazy"
           decoding="async" width="140" height="80" class="h-full w-full object-contain">

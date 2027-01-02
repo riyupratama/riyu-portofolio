@@ -39,7 +39,7 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .enter { animation: appear 450ms ease-out backwards; }
-  a, button { transition: color 180ms, background-color 180ms, transform 180ms; }
+  a, button { transition: color 180ms, background-color 180ms, transform 180ms, scale 160ms; }
   .arrow { transition: transform 200ms ease; }
   :is(a, button):hover .arrow { transform: translate(2px, -2px); }
   :is(a, button):hover .arrow.down { transform: translateY(3px); }
@@ -50,11 +50,12 @@ html:has(dialog[open]) { overflow: hidden; }
   dialog[open]::backdrop { animation: dim 220ms ease-out; }
   @keyframes dim { from { opacity: 0; } }
 
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: appear linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 24%;
-    }
+  .reveal.in-view {
+    animation: rise 500ms var(--delay, 0ms) cubic-bezier(.2,.8,.25,1) backwards;
   }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+  }
+  :is(a.link, .example, .choices button):active, .project:active .mini { scale: .98; }
+  .project .mini { transition: scale 160ms; }
 }

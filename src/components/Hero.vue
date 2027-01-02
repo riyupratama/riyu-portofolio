@@ -19,7 +19,12 @@ defineEmits(['open-cv'])
         </svg>
         Data Analyst &amp; Project Leader
       </p>
-      <h1 id="headline"><span>I turn messy data</span> <span>into <em>clear reports.</em></span></h1>
+      <h1 id="headline">
+        <span>I turn messy data</span>
+        <span>into <em>clear reports.<svg aria-hidden="true" viewBox="0 0 300 14" fill="none">
+          <path pathLength="1" d="M3 11 Q128 0 297 8" stroke="#57b59b" stroke-width="4" stroke-linecap="round" />
+        </svg></em></span>
+      </h1>
       <p class="intro">
         Hi, I’m Riyu. I clean data, automate reports and track project progress
         with Excel, Python and PowerShell.
@@ -65,13 +70,16 @@ h1 {
   line-height: 1.07;
   letter-spacing: -.055em;
   word-spacing: .03em;
-  margin: 1.5rem 0 1.25rem;
+  margin: 1.5rem 0 calc(1.25rem + .06em);
 }
 em {
+  position: relative;
+  white-space: nowrap;
   color: var(--green);
   font: italic 1.07em/.95 Georgia, 'Times New Roman', serif;
   letter-spacing: -.042em;
 }
+em svg { position: absolute; width: 99%; left: 1%; bottom: -.15em; }
 .intro { font-size: clamp(1rem, 1.32vw, 1.15rem); line-height: 1.65; max-width: 31em; }
 picture { display: block; position: relative; isolation: isolate; }
 picture::before, picture::after { content: ''; position: absolute; z-index: -1; }
@@ -107,12 +115,13 @@ strong { color: var(--ink); font-weight: 700; }
   strong { display: block; }
   .role { gap: .5rem; }
   .role svg { width: 2.45rem; }
-  h1 { font-size: 10.75vw; margin: 1rem 0; }
+  h1 { font-size: 10.75vw; margin: 1rem 0 calc(1rem + .06em); }
   .intro { font-size: 1rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .role path { animation: draw 850ms ease-in-out backwards; stroke-dasharray: 1; }
+  em path { animation: draw 680ms 560ms ease-in-out backwards; stroke-dasharray: 1; }
   .role circle { animation: pop 400ms 760ms backwards; transform-origin: 51px 3px; }
   h1 span, .intro { animation: appear 580ms cubic-bezier(.17,.75,.3,1) backwards; }
   h1 span + span { animation-delay: 120ms; }
